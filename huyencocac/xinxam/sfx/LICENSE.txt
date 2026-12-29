@@ -1,0 +1,4 @@
+All audio files in this directory (shake, stick, keo, unfold, bell, ambient — .mp3 and .ogg)
+were synthesized programmatically via modal/DSP audio synthesis and encoded with FFmpeg
+for Huyền Cơ Các (huyencocac.blogspot.com).
+License: CC0 1.0 Universal (Public Domain Dedication).
