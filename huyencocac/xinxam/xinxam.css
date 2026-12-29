@@ -40,9 +40,9 @@
 /* Intro */
 .hcc-xx-intro { text-align: center; padding: 4px 8px 16px; }
 .hcc-xx-intro h1 {
-  font-family: "Cormorant SC", "Cormorant Garamond", "Lora", serif;
+  font-family: "Cormorant Garamond", "Lora", serif;
   font-weight: 700; font-size: clamp(1.95rem, 5vw, 2.55rem);
-  line-height: 1.12; letter-spacing: .09em; margin: 0 0 6px;
+  line-height: 1.12; letter-spacing: normal; margin: 0 0 6px;
   color: var(--gold-soft);
   text-shadow: 0 2px 0 #000, 0 0 24px rgba(201, 164, 92, .32);
 }
@@ -101,8 +101,8 @@
 }
 .hcc-xx label {
   display: flex; align-items: baseline; justify-content: space-between; gap: 8px;
-  font-family: "Cormorant SC", "Cormorant Garamond", serif;
-  font-weight: 700; font-size: 1rem; letter-spacing: .06em;
+  font-family: "Cormorant Garamond", "Lora", serif;
+  font-weight: 700; font-size: 1rem; letter-spacing: normal;
   color: var(--gold-soft); margin-bottom: 5px;
 }
 .hcc-xx-count {
@@ -138,8 +138,8 @@
 }
 .hcc-xx-btn {
   appearance: none; cursor: pointer; border-radius: 3px; padding: 12px 24px;
-  font-family: "Cormorant SC", "Cormorant Garamond", serif;
-  font-weight: 700; font-size: 1.08rem; letter-spacing: .08em;
+  font-family: "Cormorant Garamond", "Lora", serif;
+  font-weight: 700; font-size: 1.08rem; letter-spacing: normal;
   border: 1px solid var(--gold);
   background: linear-gradient(180deg, #b83a31, #7d1f19);
   color: #fff5e1;
@@ -258,8 +258,8 @@
 .hcc-xx-stick-num {
   position: absolute; top: 34%; left: 50%; transform: translateX(-50%);
   writing-mode: vertical-rl; text-orientation: upright;
-  font-family: "Cormorant SC", "Lora", serif; font-weight: 700;
-  font-size: 1.05rem; letter-spacing: .12em; color: #3a190d;
+  font-family: "Cormorant Garamond", "Lora", serif; font-weight: 700;
+  font-size: 1.05rem; letter-spacing: normal; color: #3a190d;
   text-shadow: 0 1px 0 rgba(255, 240, 200, .7);
   white-space: nowrap;
 }
@@ -282,12 +282,12 @@
 .hcc-xx-keo-badge {
   display: inline-block; padding: 4px 14px; border-radius: 999px;
   border: 1px solid var(--gold); background: rgba(168, 50, 43, .28);
-  color: var(--gold-soft); font-family: "Cormorant SC", serif;
-  font-weight: 700; font-size: 1rem; letter-spacing: .08em; margin-bottom: 8px;
+  color: var(--gold-soft); font-family: "Cormorant Garamond", "Lora", serif;
+  font-weight: 700; font-size: 1rem; letter-spacing: normal; margin-bottom: 8px;
 }
 .hcc-xx-keo-title {
-  margin: 0 0 6px; font-family: "Cormorant SC", "Cormorant Garamond", serif;
-  font-size: 1.45rem; color: var(--gold-soft); letter-spacing: .05em;
+  margin: 0 0 6px; font-family: "Cormorant Garamond", "Lora", serif;
+  font-size: 1.45rem; color: var(--gold-soft); letter-spacing: normal;
 }
 .hcc-xx-keo-desc { margin: 0 auto 14px; max-width: 520px; color: var(--muted); font-size: .94rem; }
 .hcc-xx-keo-arena {
@@ -324,7 +324,7 @@
   100% { transform: scaleX(-1) translateY(0) rotate(360deg) scale(1); }
 }
 .hcc-xx-keo-face {
-  font-size: .8rem; font-family: "Cormorant SC", serif; letter-spacing: .06em;
+  font-size: .8rem; font-family: "Cormorant Garamond", "Lora", serif; letter-spacing: normal;
   color: var(--gold-soft); min-height: 1.2em;
 }
 .hcc-xx-keo-result {
@@ -398,15 +398,15 @@
   line-height: 1;
 }
 .hcc-xx-seal-n {
-  font-family: "Cormorant SC", "Lora", serif; font-weight: 700; font-size: 1.9rem;
+  font-family: "Cormorant Garamond", "Lora", serif; font-weight: 700; font-size: 1.9rem;
 }
 .hcc-xx-seal-l {
-  font-family: "Cormorant SC", serif; font-size: .72rem; letter-spacing: .12em; opacity: .9; margin-top: 2px;
+  font-family: "Cormorant Garamond", "Lora", serif; font-size: .72rem; letter-spacing: normal; opacity: .9; margin-top: 2px;
 }
 .hcc-xx-head-meta { min-width: 0; text-align: left; }
 .hcc-xx-eyebrow {
-  margin: 0 0 2px; font-family: "Cormorant SC", serif; font-weight: 700;
-  font-size: .84rem; letter-spacing: .12em; color: #8c271f; text-transform: uppercase;
+  margin: 0 0 2px; font-family: "Cormorant Garamond", "Lora", serif; font-weight: 700;
+  font-size: .84rem; letter-spacing: normal; color: #8c271f; text-transform: none;
 }
 .hcc-xx-slip-title {
   margin: 0 0 6px; font-family: "Cormorant Garamond", "Lora", serif;
@@ -416,7 +416,7 @@
 .hcc-xx-badges { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 .hcc-xx-grade {
   display: inline-block; padding: 4px 11px; border-radius: 999px; line-height: 1.3;
-  font-family: "Cormorant SC", serif; font-weight: 700; font-size: .85rem; letter-spacing: .05em;
+  font-family: "Cormorant Garamond", "Lora", serif; font-weight: 700; font-size: .85rem; letter-spacing: normal;
 }
 .hcc-xx-grade.is-thuong { background: #8f221b; color: #fff5de; }
 .hcc-xx-grade.is-trung  { background: #9b6b21; color: #fff8e8; }
@@ -436,8 +436,8 @@
 /* Poem Zone */
 .hcc-xx-sec { margin-top: 18px; text-align: left; }
 .hcc-xx-sec-h {
-  margin: 0 0 8px; font-family: "Cormorant SC", "Cormorant Garamond", serif;
-  font-weight: 700; font-size: 1.05rem; letter-spacing: .1em;
+  margin: 0 0 8px; font-family: "Cormorant Garamond", "Lora", serif;
+  font-weight: 700; font-size: 1.05rem; letter-spacing: normal;
   color: #8c271f; border-bottom: 1px solid rgba(155, 38, 30, .2); padding-bottom: 4px;
 }
 .hcc-xx-poem-grid {
@@ -449,8 +449,8 @@
   .hcc-xx-poem-grid { grid-template-columns: 1fr 1fr; gap: 18px; }
 }
 .hcc-xx-poem-col h4 {
-  margin: 0 0 6px; font-family: "Cormorant SC", serif; font-size: .84rem;
-  letter-spacing: .08em; color: #7a5828; text-transform: uppercase;
+  margin: 0 0 6px; font-family: "Cormorant Garamond", "Lora", serif; font-size: .84rem;
+  letter-spacing: normal; color: #7a5828; text-transform: none;
 }
 .hcc-xx-poem-lines {
   margin: 0; font-family: "Cormorant Garamond", "Lora", serif;
@@ -468,8 +468,8 @@
   border-radius: 4px; padding: 11px 13px; text-align: left;
 }
 .hcc-xx-mini h4 {
-  margin: 0 0 4px; font-family: "Cormorant SC", serif; font-size: .86rem;
-  letter-spacing: .08em; color: #8c271f;
+  margin: 0 0 4px; font-family: "Cormorant Garamond", "Lora", serif; font-size: .86rem;
+  letter-spacing: normal; color: #8c271f;
 }
 .hcc-xx-mini p { margin: 0; font-size: .95rem; color: #2e1f14; }
 
@@ -483,8 +483,8 @@
   border-radius: 4px; padding: 12px 14px; margin-bottom: 10px;
 }
 .hcc-xx-focus-tag {
-  display: inline-block; margin-bottom: 6px; font-family: "Cormorant SC", serif;
-  font-weight: 700; font-size: .86rem; letter-spacing: .08em; color: #8f221b;
+  display: inline-block; margin-bottom: 6px; font-family: "Cormorant Garamond", "Lora", serif;
+  font-weight: 700; font-size: .86rem; letter-spacing: normal; color: #8f221b;
 }
 .hcc-xx-ledger {
   display: grid; gap: 8px;
@@ -507,8 +507,8 @@
   border-radius: 4px; background: rgba(255, 249, 236, .45);
 }
 .hcc-xx-details summary {
-  cursor: pointer; padding: 9px 13px; font-family: "Cormorant SC", serif;
-  font-weight: 700; font-size: .94rem; letter-spacing: .06em; color: #6c4b1e;
+  cursor: pointer; padding: 9px 13px; font-family: "Cormorant Garamond", "Lora", serif;
+  font-weight: 700; font-size: .94rem; letter-spacing: normal; color: #6c4b1e;
   list-style: none; display: flex; align-items: center; justify-content: space-between;
 }
 .hcc-xx-details summary::-webkit-details-marker { display: none; }
@@ -568,4 +568,169 @@
 }
 #hcc-root .hcc-xx-keo-title {
   color: var(--gold-soft) !important;
+}
+
+/* Vietnamese typography: normal case, readable diacritics, clean label wraps */
+#hcc-root .hcc-xx,
+#hcc-root .hcc-xx * {
+  text-transform: none !important;
+  font-variant: normal !important;
+}
+#hcc-root .hcc-xx *,
+#hcc-root .hcc-xx *::before,
+#hcc-root .hcc-xx *::after {
+  letter-spacing: normal !important;
+}
+#hcc-root .hcc-xx .hcc-xx-intro h1,
+#hcc-root .hcc-xx .hcc-xx-slip h2.hcc-xx-slip-title,
+#hcc-root .hcc-xx .hcc-xx-keo-title {
+  font-family: "Cormorant Garamond", "Lora", serif !important;
+  font-weight: 700;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+#hcc-root .hcc-xx label,
+#hcc-root .hcc-xx button,
+#hcc-root .hcc-xx summary,
+#hcc-root .hcc-xx .hcc-xx-slip h3.hcc-xx-sec-h,
+#hcc-root .hcc-xx .hcc-xx-slip h4,
+#hcc-root .hcc-xx .hcc-xx-eyebrow,
+#hcc-root .hcc-xx .hcc-xx-focus-tag,
+#hcc-root .hcc-xx .hcc-xx-grade {
+  font-family: "Cormorant Garamond", "Lora", serif !important;
+  font-weight: 700;
+  line-height: 1.4;
+}
+#hcc-root .hcc-xx .hcc-xx-chip,
+#hcc-root .hcc-xx .hcc-xx-last-btn {
+  font-family: "Lora", "Noto Serif", Georgia, serif !important;
+  font-weight: 500;
+  white-space: nowrap;
+}
+#hcc-root .hcc-xx label,
+#hcc-root .hcc-xx .hcc-xx-slip h3.hcc-xx-sec-h {
+  font-size: 1.2rem;
+  text-wrap: balance;
+}
+#hcc-root .hcc-xx .hcc-xx-count {
+  font-weight: 400;
+}
+#hcc-root .hcc-xx .hcc-xx-btn {
+  font-size: 1.18rem;
+  text-align: center;
+}
+#hcc-root .hcc-xx .hcc-xx-btn-sm { font-size: 1.06rem; }
+#hcc-root .hcc-xx .hcc-xx-slip .hcc-xx-eyebrow,
+#hcc-root .hcc-xx .hcc-xx-slip h4,
+#hcc-root .hcc-xx .hcc-xx-focus-tag,
+#hcc-root .hcc-xx .hcc-xx-grade,
+#hcc-root .hcc-xx .hcc-xx-details summary {
+  font-size: 1.08rem;
+}
+#hcc-root .hcc-xx .hcc-xx-seal-l {
+  font-size: .95rem;
+  font-weight: 700;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+#hcc-root .hcc-xx .hcc-xx-seal-n { line-height: 1.1; }
+#hcc-root .hcc-xx .hcc-xx-keo-face { font-weight: 600; }
+#hcc-root .hcc-xx .hcc-xx-keo-title { font-weight: 700; }
+#hcc-root .hcc-xx .hcc-xx-cung,
+#hcc-root .hcc-xx .hcc-xx-keo-badge {
+  white-space: nowrap;
+}
+#hcc-root .hcc-xx .hcc-xx-grade {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  max-width: 100%;
+  border-radius: 16px;
+  column-gap: .35em;
+}
+#hcc-root .hcc-xx .hcc-xx-eyebrow,
+#hcc-root .hcc-xx .hcc-xx-focus-tag {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: .35em;
+}
+/* Segmented labels only break between complete phrases. */
+#hcc-root .hcc-xx .hcc-xx-part { white-space: nowrap; }
+#hcc-root .hcc-xx .hcc-xx-sep { white-space: pre; }
+
+@media (max-width: 619px) {
+  #hcc-root .hcc-xx .hcc-xx-slip-head {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: 14px;
+    row-gap: 0;
+  }
+  #hcc-root .hcc-xx .hcc-xx-head-meta { display: contents; }
+  #hcc-root .hcc-xx .hcc-xx-slip-head .hcc-xx-seal {
+    grid-column: 1; grid-row: 2; justify-self: center;
+  }
+  #hcc-root .hcc-xx .hcc-xx-eyebrow {
+    grid-column: 1 / -1; grid-row: 1;
+    margin: 0 0 10px;
+  }
+  #hcc-root .hcc-xx .hcc-xx-slip-title {
+    grid-column: 2; grid-row: 2;
+    align-self: center;
+    margin: 0;
+  }
+  #hcc-root .hcc-xx .hcc-xx-badges {
+    grid-column: 1 / -1; grid-row: 3;
+    margin-top: 12px;
+  }
+  #hcc-root .hcc-xx .hcc-xx-slip { padding-left: 16px; padding-right: 16px; }
+}
+
+/* Hide the host theme's site-header decoration inside the fortune card. */
+#hcc-root .hcc-xx header.hcc-xx-slip-head::after {
+  display: none !important;
+}
+#hcc-root .hcc-xx header.hcc-xx-slip-head {
+  position: static;
+  z-index: auto;
+}
+#hcc-root .hcc-xx label { font-size: 1.08rem; }
+#hcc-root .hcc-xx .hcc-xx-count {
+  white-space: nowrap;
+  flex: 0 0 auto;
+  margin-left: auto;
+}
+#hcc-root .hcc-xx .hcc-xx-sep.is-hidden { display: none; }
+
+
+#hcc-root .hcc-xx .hcc-xx-slip-head .hcc-xx-eyebrow {
+  margin-top: 0 !important;
+  margin-bottom: 6px !important;
+}
+@media (max-width: 619px) {
+  #hcc-root .hcc-xx .hcc-xx-slip-head .hcc-xx-eyebrow {
+    margin-bottom: 10px !important;
+  }
+}
+#hcc-root .hcc-xx label[for="xx-question"] {
+  align-items: center;
+}
+#hcc-root .hcc-xx .hcc-xx-question-label {
+  flex: 1 1 auto;
+  text-wrap: balance;
+}
+@media (max-width: 480px) {
+  #hcc-root .hcc-xx label[for="xx-question"] {
+    font-size: 1rem;
+    gap: 6px;
+  }
+}
+#hcc-root .hcc-xx p,
+#hcc-root .hcc-xx .hcc-xx-row-v,
+#hcc-root .hcc-xx .hcc-xx-poem-lines span {
+  text-wrap: pretty;
+}
+#hcc-root .hcc-xx .hcc-xx-mini p {
+  text-wrap: balance;
 }

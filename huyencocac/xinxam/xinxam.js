@@ -478,7 +478,7 @@
         dataPromise.then(function (data) {
           var lot = data[randInt(data.length)];
           state.currentLot = lot;
-          els.stickNum.textContent = 'SỐ ' + lot.id;
+          els.stickNum.textContent = 'Số ' + lot.id;
           els.stickLayer.classList.add('is-shown', 'is-rising');
           sfx.play('stick', { volume: 0.72 });
           els.stageStatus.textContent = 'Đã rơi ra Xăm số ' + lot.id + ' · ' + lot.tich;
@@ -740,7 +740,7 @@
             '</div>' +
           '</div>' +
           '<div>' +
-            '<label for="xx-question">Điều muốn khấn hỏi (không bắt buộc) <span class="hcc-xx-count" id="xx-count">0 / 200</span></label>' +
+            '<label for="xx-question"><span class="hcc-xx-question-label">Điều&nbsp;muốn khấn&nbsp;hỏi <span>(không&nbsp;bắt&nbsp;buộc)</span></span> <span class="hcc-xx-count" id="xx-count">0 / 200</span></label>' +
             '<textarea id="xx-question" maxlength="200" placeholder="Ví dụ: Công việc và tài lộc quý tới có thuận lợi không?"></textarea>' +
           '</div>' +
         '</div>' +
@@ -797,6 +797,18 @@
       '</div>';
   }
 
+  // Keep each phrase intact so labels wrap only at the middle dot.
+  function phrases(text) {
+    return String(text == null ? '' : text).split(' · ').map(function (part) {
+      return esc(part);
+    }).map(function (part, i, arr) {
+      if (i < arr.length - 1) {
+        return '<span class="hcc-xx-part">' + part + '</span><span class="hcc-xx-sep"> · </span>';
+      }
+      return '<span class="hcc-xx-part">' + part + '</span>';
+    }).join('');
+  }
+
   function renderSlipHtml(lot, st) {
     var gradeCls = lot.hang === 'Thượng' ? 'is-thuong' : (lot.hang === 'Hạ' ? 'is-ha' : 'is-trung');
     var topicObj = TOPICS.filter(function (t) { return t.id === st.topic; })[0] || TOPICS[0];
@@ -820,7 +832,7 @@
         var others = lot.giai.filter(function (r) { return topicObj.keys.indexOf(r.k) < 0; });
         if (focused.length) {
           topicsHtml += '<div class="hcc-xx-focus">' +
-            '<span class="hcc-xx-focus-tag">Trọng tâm · ' + esc(topicObj.label) + '</span>' +
+            '<span class="hcc-xx-focus-tag">' + phrases('Trọng tâm · ' + topicObj.label) + '</span>' +
             '<div class="hcc-xx-ledger">' +
             focused.map(function (r) {
               return '<div class="hcc-xx-row-item"><span class="hcc-xx-row-k">' + esc(r.k) + '</span><span class="hcc-xx-row-v">' + esc(r.v) + '</span></div>';
@@ -856,12 +868,12 @@
         '<div class="hcc-xx-slip-tex" style="background-image:url(&quot;' + ASSET_BASE + 'la-xam-bg.webp&quot;)" aria-hidden="true"></div>' +
         '<div class="hcc-xx-slip-body">' +
           '<header class="hcc-xx-slip-head">' +
-            '<div class="hcc-xx-seal"><span class="hcc-xx-seal-n">' + lot.id + '</span><span class="hcc-xx-seal-l">QUẺ</span></div>' +
+            '<div class="hcc-xx-seal"><span class="hcc-xx-seal-n">' + lot.id + '</span><span class="hcc-xx-seal-l">Quẻ</span></div>' +
             '<div class="hcc-xx-head-meta">' +
-              '<p class="hcc-xx-eyebrow">Quan Âm Linh Xăm · Huyền Cơ Các</p>' +
+              '<p class="hcc-xx-eyebrow">' + phrases('Quan Âm Linh Xăm · Huyền Cơ Các') + '</p>' +
               '<h2 class="hcc-xx-slip-title">' + esc(lot.tich) + '</h2>' +
               '<div class="hcc-xx-badges">' +
-                '<span class="hcc-xx-grade ' + gradeCls + '">' + esc(lot.hangNhan || lot.hang) + '</span>' +
+                '<span class="hcc-xx-grade ' + gradeCls + '">' + phrases(lot.hangNhan || lot.hang) + '</span>' +
                 (lot.cung ? '<span class="hcc-xx-cung">' + esc(lot.cung) + '</span>' : '') +
               '</div>' +
             '</div>' +
@@ -917,11 +929,46 @@
       }
     }
     if (cur) lines.push(cur);
+    // Move words down when the final line would contain only one word.
+    if (lines.length > 1) {
+      var lastIndex = lines.length - 1;
+      var lastWords = lines[lastIndex].split(' ');
+      var prevWords = lines[lastIndex - 1].split(' ');
+      while (lastWords.length < 2 && prevWords.length > 2) {
+        lastWords.unshift(prevWords.pop());
+      }
+      while (lastWords.length < 3 && prevWords.length > 3 &&
+             /(^|\s)[·—]$/.test(prevWords.join(' '))) {
+        lastWords.unshift(prevWords.pop());
+      }
+      if (prevWords.length && prevWords[prevWords.length - 1] === '·') {
+        lastWords.unshift(prevWords.pop());
+        if (lastWords[0] === '·') lastWords.shift();
+      }
+      var candidate = lastWords.join(' ');
+      if (ctx.measureText(candidate).width <= maxW) {
+        lines[lastIndex] = candidate;
+        lines[lastIndex - 1] = prevWords.join(' ');
+      }
+    }
     return lines;
   }
 
   function downloadSlipPng(lot, st) {
     var ready = (document.fonts && document.fonts.ready) ? document.fonts.ready : Promise.resolve();
+    if (document.fonts && document.fonts.load) {
+      var sample = 'Huyền Cơ Các Quẻ số Âm Hán Việt Lành dữ xen kẽ 0123456789 ' + JSON.stringify(lot) + ' ' + (st.name || '');
+      var fontSpecs = [
+        '700 26px "Cormorant Garamond"',
+        '600 34px "Cormorant Garamond"',
+        'italic 600 34px "Cormorant Garamond"',
+        '500 27px "Lora"',
+        'italic 500 24px "Lora"'
+      ];
+      ready = Promise.all([ready].concat(fontSpecs.map(function (spec) {
+        return document.fonts.load(spec, sample).catch(function () { return []; });
+      })));
+    }
     return Promise.all([ready, loadImg(ASSET_BASE + 'la-xam-bg.webp')]).then(function (res) {
       var bgImg = res[1];
       var W = 1080, H = 1620;
@@ -952,8 +999,8 @@
       // Top Eyebrow
       ctx.textAlign = 'center';
       ctx.fillStyle = '#8c271f';
-      ctx.font = '700 26px "Cormorant SC", Georgia, serif';
-      ctx.fillText('QUAN ÂM LINH XĂM · HUYỀN CƠ CÁC', cx, y);
+      ctx.font = '700 30px "Cormorant Garamond", Georgia, serif';
+      ctx.fillText('Quan Âm Linh Xăm · Huyền Cơ Các', cx, y);
       y += 42;
 
       // Cinnabar Seal Box
@@ -964,10 +1011,10 @@
       ctx.lineWidth = 4;
       ctx.strokeRect(cx - sealW / 2 + 5, y + 5, sealW - 10, sealH - 10);
       ctx.fillStyle = '#fff5e0';
-      ctx.font = '700 54px "Cormorant SC", Georgia, serif';
+      ctx.font = '700 54px "Cormorant Garamond", Georgia, serif';
       ctx.fillText(String(lot.id), cx, y + 66);
-      ctx.font = '700 18px "Cormorant SC", Georgia, serif';
-      ctx.fillText('QUẺ SỐ', cx, y + 95);
+      ctx.font = '700 21px "Cormorant Garamond", Georgia, serif';
+      ctx.fillText('Quẻ số', cx, y + 93);
       y += sealH + 46;
 
       // Title
@@ -981,7 +1028,7 @@
 
       // Grade & Cung pill
       var badgeText = (lot.hangNhan || lot.hang) + (lot.cung ? '  ·  ' + lot.cung : '');
-      ctx.font = '700 26px "Cormorant SC", Georgia, serif';
+      ctx.font = '700 26px "Cormorant Garamond", Georgia, serif';
       var bw = ctx.measureText(badgeText).width + 56;
       ctx.fillStyle = lot.hang === 'Thượng' ? '#8f221b' : (lot.hang === 'Hạ' ? '#5a4636' : '#9b6b21');
       ctx.beginPath();
@@ -999,8 +1046,8 @@
 
       // Han Viet poem
       ctx.fillStyle = '#7a5828';
-      ctx.font = '700 22px "Cormorant SC", Georgia, serif';
-      ctx.fillText('ÂM HÁN VIỆT', cx, y);
+      ctx.font = '700 26px "Cormorant Garamond", Georgia, serif';
+      ctx.fillText('Âm Hán Việt', cx, y);
       y += 38;
       ctx.fillStyle = '#22140b';
       ctx.font = '600 34px "Cormorant Garamond", Georgia, serif';
@@ -1012,8 +1059,8 @@
 
       // Dich tho poem
       ctx.fillStyle = '#7a5828';
-      ctx.font = '700 22px "Cormorant SC", Georgia, serif';
-      ctx.fillText('DỊCH THƠ', cx, y);
+      ctx.font = '700 26px "Cormorant Garamond", Georgia, serif';
+      ctx.fillText('Dịch thơ', cx, y);
       y += 38;
       ctx.fillStyle = '#332013';
       ctx.font = 'italic 600 34px "Cormorant Garamond", Georgia, serif';
@@ -1030,8 +1077,8 @@
 
       // Loi ban & Diem ung
       ctx.fillStyle = '#8c271f';
-      ctx.font = '700 24px "Cormorant SC", Georgia, serif';
-      ctx.fillText('LỜI BÀN & ĐIỀM QUẺ ỨNG', cx, y);
+      ctx.font = '700 28px "Cormorant Garamond", Georgia, serif';
+      ctx.fillText('Lời bàn & Điềm quẻ ứng', cx, y);
       y += 36;
       ctx.fillStyle = '#2c1c12';
       ctx.font = '500 27px "Lora", Georgia, serif';
@@ -1075,8 +1122,8 @@
 
       // Footer signature
       ctx.fillStyle = '#8c271f';
-      ctx.font = '700 22px "Cormorant SC", Georgia, serif';
-      ctx.fillText('HUYỀN CƠ CÁC · huyencocac.blogspot.com', cx, H - 138);
+      ctx.font = '700 26px "Cormorant Garamond", Georgia, serif';
+      ctx.fillText('Huyền Cơ Các · huyencocac.blogspot.com', cx, H - 138);
 
       var dataUrl = canvas.toDataURL('image/png');
       var a = document.createElement('a');
@@ -1087,6 +1134,54 @@
       document.body.removeChild(a);
     });
   }
+
+
+/* Keep separators only between phrases on the same line. */
+(function () {
+  function tidySeparators() {
+    document.querySelectorAll('#hcc-root .hcc-xx-sep').forEach(function (sep) {
+      var before = sep.previousElementSibling, after = sep.nextElementSibling;
+      if (!before || !after) return;
+      sep.classList.remove('is-hidden');
+      var parent = sep.parentElement;
+      var available = parent.getBoundingClientRect().width;
+      var ps = getComputedStyle(parent);
+      available -= parseFloat(ps.paddingLeft) + parseFloat(ps.paddingRight);
+      var need = before.getBoundingClientRect().width + after.getBoundingClientRect().width +
+        sep.getBoundingClientRect().width + 2 * (parseFloat(ps.columnGap) || 0);
+      if (available > 0 && need > available + .5) sep.classList.add('is-hidden');
+    });
+  }
+  function begin() {
+    var mount = document.getElementById('xx-slip-mount');
+    if (mount && window.MutationObserver) {
+      new MutationObserver(tidySeparators).observe(mount, { childList: true, subtree: true });
+    }
+    window.addEventListener('resize', tidySeparators);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(tidySeparators);
+    tidySeparators();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', begin);
+  else begin();
+
+  // Load the matching stylesheet while preserving the existing Blogger embed URLs.
+  var cssVersion = '25fc99ea';
+  document.querySelectorAll('link[rel="stylesheet"]').forEach(function (link) {
+    var href = link.getAttribute('href') || '';
+    if (!/\/huyencocac\/xinxam\/xinxam\.css(?:\?|$)/.test(href)) return;
+    var fresh = BASE + 'xinxam.css?v=' + cssVersion;
+    if (link.href === new URL(fresh, document.baseURI).href) return;
+    var next = link.cloneNode(false);
+    next.href = fresh;
+    next.onload = function () {
+      if (link.parentNode) link.parentNode.removeChild(link);
+    };
+    next.onerror = function () {
+      if (next.parentNode) next.parentNode.removeChild(next);
+    };
+    link.parentNode.insertBefore(next, link.nextSibling);
+  });
+})();
 
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', init);
