@@ -478,7 +478,7 @@
         dataPromise.then(function (data) {
           var lot = data[randInt(data.length)];
           state.currentLot = lot;
-          els.stickNum.textContent = 'Số ' + lot.id;
+          els.stickNum.textContent = String(lot.id);
           els.stickLayer.classList.add('is-shown', 'is-rising');
           sfx.play('stick', { volume: 0.72 });
           els.stageStatus.textContent = 'Đã rơi ra Xăm số ' + lot.id + ' · ' + lot.tich;
@@ -488,7 +488,7 @@
             state.busy = false;
             els.drawBtn.disabled = false;
             els.drawBtn.textContent = 'Lắc ống xăm lại';
-          }, 820);
+          }, 1100);
         }).catch(function () {
           state.busy = false;
           els.drawBtn.disabled = false;
@@ -500,10 +500,10 @@
     // Step 3: Xin keo am duong (optional, smooth, skippable)
     function showKeoStep(lot) {
       els.keoBadge.textContent = 'Xăm số ' + lot.id;
-      els.keoLeft.className = 'hcc-xx-keo-piece';
-      els.keoRight.className = 'hcc-xx-keo-piece is-right';
-      els.keoLeftFace.textContent = '';
-      els.keoRightFace.textContent = '';
+      els.keoLeft.className = 'hcc-xx-keo-piece is-ngura';
+      els.keoRight.className = 'hcc-xx-keo-piece is-right is-up';
+      els.keoLeftFace.textContent = 'Ngửa (Âm)';
+      els.keoRightFace.textContent = 'Úp (Dương)';
       els.keoResult.className = 'hcc-xx-keo-result hcc-xx-hidden';
       els.keoResult.textContent = '';
       els.keoTossBtn.textContent = 'Gieo keo xin xác nhận';
@@ -521,19 +521,22 @@
       state.keoTries++;
       els.keoTossBtn.disabled = true;
 
+      var f1 = randInt(2); // 0 = Ngửa (Âm), 1 = Úp (Dương)
+      var f2 = randInt(2);
+
       // Reset classes to re-trigger animation
       els.keoLeft.className = 'hcc-xx-keo-piece';
       els.keoRight.className = 'hcc-xx-keo-piece is-right';
       void els.keoLeft.offsetWidth;
       els.keoLeft.classList.add('is-tossing');
       els.keoRight.classList.add('is-tossing');
+      if (f1 === 0) els.keoLeft.classList.add('is-land-ngura');
+      if (f2 === 0) els.keoRight.classList.add('is-land-ngura');
       els.keoLeftFace.textContent = 'Đang gieo…';
       els.keoRightFace.textContent = 'Đang gieo…';
       sfx.play('keo', { volume: 0.72 });
 
       setTimeout(function () {
-        var f1 = randInt(2); // 0 = Ngửa (Âm), 1 = Úp (Dương)
-        var f2 = randInt(2);
         els.keoLeft.className = 'hcc-xx-keo-piece ' + (f1 === 0 ? 'is-ngura' : 'is-up');
         els.keoRight.className = 'hcc-xx-keo-piece is-right ' + (f2 === 0 ? 'is-ngura' : 'is-up');
         els.keoLeftFace.textContent = f1 === 0 ? 'Ngửa (Âm)' : 'Úp (Dương)';
@@ -562,7 +565,7 @@
 
         state.busy = false;
         els.keoTossBtn.disabled = false;
-      }, 780);
+      }, 1220);
     });
 
     els.keoOpenBtn.addEventListener('click', function () {
@@ -693,6 +696,48 @@
     });
   }
 
+
+  var KEO_PATH = 'M 257,1 L 175,11 L 139,21 L 115,31 L 96,41 L 82,51 L 69,61 L 58,71 L 49,81 L 41,91 L 33,101 L 27,111 L 22,121 L 17,131 L 13,141 L 10,151 L 7,161 L 5,171 L 2,181 L 2,191 L 1,201 L 1,211 L 1,221 L 2,231 L 3,241 L 4,251 L 6,261 L 8,271 L 11,281 L 15,291 L 19,301 L 25,311 L 31,321 L 40,331 L 49,341 L 60,351 L 73,361 L 87,371 L 106,381 L 130,391 L 159,401 L 200,411 L 213,413 L 218,413 L 222,411 L 226,401 L 226,391 L 226,381 L 226,371 L 226,361 L 226,351 L 226,341 L 226,331 L 222,321 L 217,311 L 213,301 L 209,291 L 205,281 L 201,271 L 199,261 L 196,251 L 194,241 L 193,231 L 192,221 L 193,211 L 197,201 L 201,191 L 204,181 L 209,171 L 215,161 L 221,151 L 227,141 L 236,131 L 245,121 L 256,111 L 268,101 L 275,91 L 276,81 L 276,71 L 276,61 L 276,51 L 276,41 L 276,31 L 277,21 L 277,11 L 273,1 Z';
+  var keoUid = 0;
+  function keoNguaSvg() {
+    keoUid += 1;
+    var id = 'xxngua' + keoUid;
+    return '<svg viewBox="0 0 280 415" aria-hidden="true" focusable="false">' +
+      '<defs>' +
+        '<clipPath id="' + id + 'c"><path d="' + KEO_PATH + '"/></clipPath>' +
+        '<linearGradient id="' + id + 'w" x1="0" y1="0" x2="1" y2="1">' +
+          '<stop offset="0" stop-color="#f3e0b8"/><stop offset="0.45" stop-color="#e7cc96"/><stop offset="1" stop-color="#d7b57a"/>' +
+        '</linearGradient>' +
+        '<linearGradient id="' + id + 'r" x1="0" y1="0" x2="1" y2="0">' +
+          '<stop offset="0" stop-color="#8e1d18"/><stop offset="0.5" stop-color="#c4332b"/><stop offset="1" stop-color="#7a1814"/>' +
+        '</linearGradient>' +
+      '</defs>' +
+      '<path d="' + KEO_PATH + '" fill="url(#' + id + 'r)"/>' +
+      '<g clip-path="url(#' + id + 'c)">' +
+        '<path d="' + KEO_PATH + '" fill="url(#' + id + 'w)" transform="translate(140 207) scale(0.86) translate(-140 -207)"/>' +
+        '<g fill="none" stroke="#c4a06a" stroke-width="2.2" opacity=".55">' +
+          '<path d="M40,70 C90,120 80,210 55,300"/><path d="M70,40 C130,110 120,230 90,340"/>' +
+          '<path d="M120,20 C170,100 165,240 140,380"/><path d="M180,16 C210,90 205,210 190,330"/>' +
+          '<path d="M230,30 C245,110 240,200 228,300"/>' +
+        '</g>' +
+        '<g fill="none" stroke="#f7e7c4" stroke-width="1.4" opacity=".45">' +
+          '<path d="M55,55 C105,115 96,220 70,320"/><path d="M150,18 C190,110 186,250 160,390"/>' +
+        '</g>' +
+      '</g>' +
+      '<path d="' + KEO_PATH + '" fill="none" stroke="#6e1411" stroke-width="3" opacity=".55"/>' +
+    '</svg>';
+  }
+  function keoVisual(label) {
+    return '<div class="hcc-xx-keo-toss">' +
+      '<div class="hcc-xx-keo-flip">' +
+        '<div class="hcc-xx-keo-side hcc-xx-keo-convex">' +
+          '<img src="' + ASSET_BASE + 'keo-piece.webp" alt="' + label + ', mặt úp">' +
+        '</div>' +
+        '<div class="hcc-xx-keo-side hcc-xx-keo-flat">' + keoNguaSvg() + '</div>' +
+      '</div>' +
+    '</div>';
+  }
+
   function renderShell() {
     var topicOpts = TOPICS.map(function (t) {
       return '<option value="' + esc(t.id) + '">' + esc(t.label) + '</option>';
@@ -752,7 +797,12 @@
           '<div class="hcc-xx-stage-inner">' +
             '<div class="hcc-xx-tube-wrap" id="xx-tube-wrap" role="button" tabindex="0" aria-label="Lắc ống xăm">' +
               '<div class="hcc-xx-halo" aria-hidden="true"></div>' +
-              '<img class="hcc-xx-tube-img" id="xx-tube-img" src="' + ASSET_BASE + 'ong-xam.webp" alt="Ống xăm Quan Âm" width="224" height="326">' +
+              '<div class="hcc-xx-tube-motion" id="xx-tube-motion">' +
+                '<div class="hcc-xx-sticks-in hcc-xx-sticks-a" aria-hidden="true"><img src="' + ASSET_BASE + 'sticks-in.webp" alt=""></div>' +
+                '<div class="hcc-xx-sticks-in hcc-xx-sticks-b" aria-hidden="true"><img src="' + ASSET_BASE + 'sticks-in.webp" alt=""></div>' +
+                '<div class="hcc-xx-sticks-in hcc-xx-sticks-c" aria-hidden="true"><img src="' + ASSET_BASE + 'sticks-in.webp" alt=""></div>' +
+                '<img class="hcc-xx-tube-img" id="xx-tube-img" src="' + ASSET_BASE + 'cup-body.webp" alt="Ống xăm Quan Âm" width="224" height="326">' +
+              '</div>' +
               '<div class="hcc-xx-stick-layer" id="xx-stick-layer" aria-live="polite">' +
                 '<div class="hcc-xx-stick-card">' +
                   '<img class="hcc-xx-stick-img" id="xx-stick-img" src="' + ASSET_BASE + 'que-xam.webp" alt="Que xăm">' +
@@ -774,13 +824,13 @@
           '<h2 class="hcc-xx-keo-title">Xin Keo Âm Dương</h2>' +
           '<p class="hcc-xx-keo-desc">Theo lệ chùa, bạn có thể gieo 2 keo âm dương để xin xác nhận quẻ (1 ngửa 1 úp là Thánh keo), hoặc mở xem lá xăm ngay.</p>' +
           '<div class="hcc-xx-keo-arena">' +
-            '<div class="hcc-xx-keo-piece" id="xx-keo-left">' +
-              '<img src="' + ASSET_BASE + 'keo-piece.webp" alt="Keo trái">' +
-              '<span class="hcc-xx-keo-face" id="xx-keo-left-face"></span>' +
+            '<div class="hcc-xx-keo-piece is-ngura" id="xx-keo-left">' +
+              keoVisual('Keo trái') +
+              '<span class="hcc-xx-keo-face" id="xx-keo-left-face">Ngửa (Âm)</span>' +
             '</div>' +
-            '<div class="hcc-xx-keo-piece is-right" id="xx-keo-right">' +
-              '<img src="' + ASSET_BASE + 'keo-piece.webp" alt="Keo phải">' +
-              '<span class="hcc-xx-keo-face" id="xx-keo-right-face"></span>' +
+            '<div class="hcc-xx-keo-piece is-right is-up" id="xx-keo-right">' +
+              keoVisual('Keo phải') +
+              '<span class="hcc-xx-keo-face" id="xx-keo-right-face">Úp (Dương)</span>' +
             '</div>' +
           '</div>' +
           '<div class="hcc-xx-keo-result hcc-xx-hidden" id="xx-keo-result"></div>' +
@@ -1046,27 +1096,27 @@
 
       // Han Viet poem
       ctx.fillStyle = '#7a5828';
-      ctx.font = '700 26px "Cormorant Garamond", Georgia, serif';
+      ctx.font = '700 32px "Cormorant Garamond", Georgia, serif';
       ctx.fillText('Âm Hán Việt', cx, y);
       y += 38;
-      ctx.fillStyle = '#22140b';
-      ctx.font = '600 34px "Cormorant Garamond", Georgia, serif';
+      ctx.fillStyle = '#2a1a10';
+      ctx.font = '500 42px "Lora", Georgia, serif';
       (lot.hanViet || []).forEach(function (l) {
         ctx.fillText(l, cx, y);
-        y += 44;
+        y += 52;
       });
       y += 16;
 
       // Dich tho poem
       ctx.fillStyle = '#7a5828';
-      ctx.font = '700 26px "Cormorant Garamond", Georgia, serif';
+      ctx.font = '700 32px "Cormorant Garamond", Georgia, serif';
       ctx.fillText('Dịch thơ', cx, y);
       y += 38;
-      ctx.fillStyle = '#332013';
-      ctx.font = 'italic 600 34px "Cormorant Garamond", Georgia, serif';
+      ctx.fillStyle = '#2a1a10';
+      ctx.font = 'italic 500 42px "Lora", Georgia, serif';
       (lot.dichTho || []).forEach(function (l) {
         ctx.fillText(l, cx, y);
-        y += 44;
+        y += 52;
       });
       y += 22;
 
@@ -1077,11 +1127,11 @@
 
       // Loi ban & Diem ung
       ctx.fillStyle = '#8c271f';
-      ctx.font = '700 28px "Cormorant Garamond", Georgia, serif';
+      ctx.font = '700 32px "Cormorant Garamond", Georgia, serif';
       ctx.fillText('Lời bàn & Điềm quẻ ứng', cx, y);
       y += 36;
-      ctx.fillStyle = '#2c1c12';
-      ctx.font = '500 27px "Lora", Georgia, serif';
+      ctx.fillStyle = '#2a1a10';
+      ctx.font = '500 32px "Lora", Georgia, serif';
       var summaryLines = wrapLines(ctx, lot.loiBan + ' — ' + lot.diemUng, 780);
       summaryLines.slice(0, 4).forEach(function (l) {
         ctx.fillText(l, cx, y);
@@ -1099,14 +1149,14 @@
         if (!picked.length) picked = lot.giai.slice(0, 6);
         var lineStr = picked.slice(0, 6).map(function (r) { return r.k + ': ' + r.v; }).join('  ·  ');
         ctx.fillStyle = '#4e3420';
-        ctx.font = '500 24px "Lora", Georgia, serif';
+        ctx.font = '500 28px "Lora", Georgia, serif';
         wrapLines(ctx, lineStr, 780).slice(0, 4).forEach(function (l) {
           ctx.fillText(l, cx, y);
           y += 34;
         });
       } else if (lot.giaiChung) {
         ctx.fillStyle = '#4e3420';
-        ctx.font = '500 26px "Lora", Georgia, serif';
+        ctx.font = '500 30px "Lora", Georgia, serif';
         wrapLines(ctx, lot.giaiChung, 780).slice(0, 3).forEach(function (l) {
           ctx.fillText(l, cx, y);
           y += 36;
@@ -1165,7 +1215,7 @@
   else begin();
 
   // Load the matching stylesheet while preserving the existing Blogger embed URLs.
-  var cssVersion = '25fc99ea';
+  var cssVersion = 'b42shake1';
   document.querySelectorAll('link[rel="stylesheet"]').forEach(function (link) {
     var href = link.getAttribute('href') || '';
     if (!/\/huyencocac\/xinxam\/xinxam\.css(?:\?|$)/.test(href)) return;
