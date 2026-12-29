@@ -1179,20 +1179,110 @@
   var path = [];
   var detailsState = [];
   var expanded = [];
+  var regroupUndo = null;
 
   function restore() {
     if (!active) return;
+    if (regroupUndo) { regroupUndo(); regroupUndo = null; }
     hidden.forEach(function (el) { el.classList.remove('xx-print-hide'); });
     path.forEach(function (el) { el.classList.remove('xx-print-path'); });
     expanded.forEach(function (item) {
-      item.el.style.removeProperty('--xx-print-zoom');
-      item.el.style.removeProperty('width');
-      item.el.style.removeProperty('max-width');
+      item.el.classList.remove('xx-print-measure', 'xx-print-duplicate');
+      if (item.style === null) item.el.removeAttribute('style');
+      else item.el.setAttribute('style', item.style);
     });
     detailsState.forEach(function (item) { item.el.open = item.open; });
     document.documentElement.classList.remove('xx-print-active');
     hidden = []; path = []; detailsState = []; expanded = [];
     active = false;
+  }
+
+  // Group related headings and text for even spacing, preserving every node.
+  function regroup(card) {
+    var body = card.querySelector('.hcc-xx-slip-body');
+    if (!body) return;
+    var sections = Array.prototype.slice.call(body.children);
+    var original = [];
+    function remember(el) { original.push({el: el, parent: el.parentNode, children: Array.prototype.slice.call(el.childNodes)}); }
+    remember(body);
+    sections.forEach(function (el) {
+      if (el.classList.contains('hcc-xx-sec')) remember(el);
+    });
+    var luan = body.querySelector('.hcc-xx-luan');
+    if (luan) remember(luan);
+    // Restore from the deepest original containers back to the body.
+    regroupUndo = function () {
+      for (var i = original.length - 1; i >= 0; i--) {
+        var item = original[i];
+        Array.prototype.slice.call(item.el.childNodes).forEach(function (child) {
+          item.el.removeChild(child);
+        });
+        item.children.forEach(function (child) { item.el.appendChild(child); });
+      }
+    };
+    var flat = [];
+    sections.forEach(function (el) {
+      if (el.classList.contains('hcc-xx-sec')) {
+        Array.prototype.slice.call(el.children).forEach(function (child) {
+          if (child.classList.contains('hcc-xx-luan')) {
+            flat.push.apply(flat, Array.prototype.slice.call(child.children));
+          } else flat.push(child);
+        });
+      } else flat.push(el);
+    });
+
+    var groups = [];
+    var current = null;
+    flat.forEach(function (el) {
+      if (el.classList.contains('hcc-xx-slip-actions') || el.classList.contains('hcc-xx-toast')) {
+        // Keep interactive nodes available on screen after printing.
+        groups.push(el);
+        current = null;
+        return;
+      }
+      if (el.classList.contains('hcc-xx-slip-head') || el.classList.contains('hcc-xx-asker')) {
+        groups.push(el); current = null; return;
+      }
+      if (el.classList.contains('hcc-xx-box-grid')) {
+        groups.push(el); current = null; return;
+      }
+      if (el.classList.contains('hcc-xx-luan-lv')) {
+        groups.push(el); current = null; return;
+      }
+      var heading = el.matches('h3.hcc-xx-sec-h');
+      if (!current || current.closed || heading) {
+        current = document.createElement('div');
+        current.className = 'xx-print-group';
+        groups.push(current);
+      }
+      current.appendChild(el);
+      if (el.classList.contains('hcc-xx-poem-grid')) current.closed = true;
+    });
+
+    var box = flat.filter(function (el) { return el.classList.contains('hcc-xx-box-grid'); })[0];
+    var story = flat.filter(function (el) { return el.classList.contains('hcc-xx-story') && el.parentNode && el.parentNode.classList.contains('xx-print-group') && el.previousElementSibling && el.previousElementSibling.matches('h3'); })[0];
+    if (box && story) {
+      var pair = document.createElement('div');
+      pair.className = 'xx-print-group xx-print-pair';
+      var sg = story.parentNode;
+      sg.classList.add('xx-print-story');
+      groups[groups.indexOf(box)] = pair;
+      groups.splice(groups.indexOf(sg), 1);
+      pair.appendChild(sg);
+      pair.appendChild(box);
+    }
+    flat.forEach(function (el) {
+      el.classList.remove('xx-print-duplicate');
+    });
+    var asker = card.querySelector('.hcc-xx-asker');
+    if (asker && card.querySelector('.hcc-xx-luan-q') &&
+        asker.textContent.indexOf('Người thỉnh:') === -1) {
+      asker.classList.add('xx-print-duplicate');
+    }
+    groups.forEach(function (g) { body.appendChild(g); });
+    sections.forEach(function (el) {
+      if (el.classList.contains('hcc-xx-sec') && el.parentNode === body) body.removeChild(el);
+    });
   }
 
   function prepare() {
@@ -1221,6 +1311,7 @@
       d.open = true;
     });
     document.documentElement.classList.add('xx-print-active');
+    regroup(card);
 
     // Measure under print rules before the browser paginates the document.
     var savedMedia = [];
@@ -1233,34 +1324,67 @@
             rule.cssText.indexOf('xx-print-active') !== -1) {
           savedMedia.push({ rule: rule, media: rule.media.mediaText });
           rule.media.mediaText = 'all';
+        } else if (rule.type === CSSRule.MEDIA_RULE &&
+            rule.cssText.indexOf('--xx-screen-inset') !== -1) {
+          savedMedia.push({ rule: rule, media: rule.media.mediaText });
+          rule.media.mediaText = 'not all';
         }
       });
     });
+    expanded.push({ el: card, style: card.getAttribute('style') });
+    var askerEl = card.querySelector('.hcc-xx-asker');
+    if (askerEl) expanded.push({ el: askerEl, style: askerEl.getAttribute('style') });
+
     try {
       var pxPerMm = 96 / 25.4;
       var width = 186 * pxPerMm;
-      var height = 273 * pxPerMm;
+      var height = 272.5 * pxPerMm;
       card.style.setProperty('width', width + 'px', 'important');
       card.style.setProperty('max-width', width + 'px', 'important');
-      expanded.push({ el: card });
-      card.style.removeProperty('--xx-print-zoom');
-      var actual = card.getBoundingClientRect().height;
-      if (actual > height - 4) {
-        var scale = Math.max(.5, (height - 8) / actual);
-        // Recalculate because the wider pre-zoom layout reflows to fewer lines.
-        for (var i = 0; i < 3; i++) {
-          card.style.setProperty('width', (width / scale) + 'px', 'important');
-          card.style.setProperty('max-width', (width / scale) + 'px', 'important');
-          var h = card.getBoundingClientRect().height;
-          var next = Math.min(1, (height - 8) / h);
-          if (Math.abs(next - scale) < .005) { scale = Math.min(scale, next); break; }
-          scale = next;
+      card.classList.add('xx-print-measure');
+
+      // Limit verse size independently so each line stays intact where possible.
+      var lines = Array.prototype.slice.call(card.querySelectorAll('.hcc-xx-poem-lines span'));
+      var poemLimit = 1.3;
+      lines.forEach(function (line) {
+        card.style.setProperty('--xx-print-poem', '1');
+        var range = document.createRange();
+        range.selectNodeContents(line);
+        var rects = range.getClientRects();
+        var longest = 0;
+        for (var j = 0; j < rects.length; j++) longest = Math.max(longest, rects[j].width);
+        if (rects.length > 1 && line.clientWidth > 0) {
+          var total = 0;
+          for (var k = 0; k < rects.length; k++) total += rects[k].width;
+          longest = total;
         }
-        card.style.setProperty('--xx-print-zoom', scale.toFixed(4));
-        card.style.setProperty('width', (width / Number(scale.toFixed(4))) + 'px', 'important');
-        card.style.setProperty('max-width', (width / Number(scale.toFixed(4))) + 'px', 'important');
+        if (longest > 0) poemLimit = Math.min(poemLimit, (line.clientWidth - 2) / longest);
+      });
+
+      function setScale(scale) {
+        card.style.setProperty('--xx-print-scale', scale.toFixed(3));
+        card.style.setProperty('--xx-print-poem', Math.min(scale, Math.max(.45, poemLimit)).toFixed(3));
       }
+      function fits(scale) {
+        setScale(scale);
+        return card.getBoundingClientRect().height <= height - 2;
+      }
+
+      var low = .45, high = 1.3;
+      if (fits(high)) low = high;
+      else {
+        for (var i = 0; i < 11; i++) {
+          var mid = (low + high) / 2;
+          if (fits(mid)) low = mid;
+          else high = mid;
+        }
+      }
+      // Floor to the CSS variable's precision to avoid rounding into overflow.
+      setScale(Math.floor(low * 1000) / 1000);
     } finally {
+      card.classList.remove('xx-print-measure');
+      card.style.removeProperty('width');
+      card.style.removeProperty('max-width');
       savedMedia.forEach(function (item) { item.rule.media.mediaText = item.media; });
     }
   }
@@ -1298,7 +1422,7 @@
   else begin();
 
   // Load the matching stylesheet while preserving the existing Blogger embed URLs.
-  var cssVersion = 'cf0db7bc';
+  var cssVersion = '19dd28ed';
   document.querySelectorAll('link[rel="stylesheet"]').forEach(function (link) {
     var href = link.getAttribute('href') || '';
     if (!/\/huyencocac\/xinxam\/xinxam\.css(?:\?|$)/.test(href)) return;

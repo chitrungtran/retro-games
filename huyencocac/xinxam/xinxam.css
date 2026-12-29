@@ -1238,3 +1238,110 @@
     font-size: calc(10.5pt * var(--xx-print-scale)) !important; line-height: 1.45 !important;
   }
 }
+
+/* Full-page A4 fortune slip. */
+@media print {
+  html.xx-print-active #hcc-root .hcc-xx article.hcc-xx-slip { --xx-print-scale: 1; display: flex !important; flex-direction: column !important; width: 100% !important; max-width: 100% !important; height: 272.5mm !important; min-height: 0 !important; max-height: 272.5mm !important; margin: 0 !important; padding: 5.5mm 6.5mm !important; overflow: visible !important; zoom: 1 !important; break-inside: avoid !important; page-break-inside: avoid !important; }
+  html.xx-print-active #hcc-root .hcc-xx article.hcc-xx-slip.xx-print-measure { height: auto !important; max-height: none !important; }
+  html.xx-print-active #hcc-root .hcc-xx article.hcc-xx-slip .hcc-xx-slip-body { display: flex !important; flex: 1 1 auto !important; flex-direction: column !important; justify-content: space-between !important; gap: 7px !important; min-height: 0 !important; }
+  html.xx-print-active #hcc-root .hcc-xx article.hcc-xx-slip .hcc-xx-slip-actions,
+  html.xx-print-active #hcc-root .hcc-xx article.hcc-xx-slip .hcc-xx-toast { display: none !important; }
+  html.xx-print-active #hcc-root .hcc-xx article.hcc-xx-slip .xx-print-group { display: block !important; flex: 0 0 auto !important; min-width: 0 !important; margin: 0 !important; padding: 0 !important; }
+  html.xx-print-active #hcc-root .hcc-xx article.hcc-xx-slip .xx-print-pair { display: grid !important; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important; gap: 10px !important; align-items: stretch !important; }
+  html.xx-print-active #hcc-root .hcc-xx article.hcc-xx-slip .xx-print-pair > .xx-print-group,
+  html.xx-print-active #hcc-root .hcc-xx article.hcc-xx-slip .xx-print-pair > .hcc-xx-box-grid { height: 100% !important; margin: 0 !important; }
+  html.xx-print-active #hcc-root .hcc-xx article.hcc-xx-slip .hcc-xx-slip-head { display: flex !important; flex: 0 0 auto !important; align-items: center !important; gap: 14px !important; margin: 0 !important; padding: 0 0 6px !important; }
+  html.xx-print-active #hcc-root .hcc-xx article.hcc-xx-slip .hcc-xx-head-meta { display: grid !important; grid-template-columns: minmax(0, 1fr) auto !important; align-items: center !important; column-gap: 12px !important; row-gap: 0 !important; flex: 1 1 auto !important; min-width: 0 !important; }
+  html.xx-print-active #hcc-root .hcc-xx article.hcc-xx-slip .hcc-xx-seal { grid-column: auto !important; grid-row: auto !important; flex: 0 0 auto !important; width: 60px !important; height: 60px !important; }
+  html.xx-print-active #hcc-root .hcc-xx article.hcc-xx-slip .hcc-xx-seal-n { font-size: 24pt !important; line-height: 1 !important; }
+  html.xx-print-active #hcc-root .hcc-xx article.hcc-xx-slip .hcc-xx-seal-l { font-size: 10.5pt !important; line-height: 1.1 !important; margin-top: 2px !important; }
+  html.xx-print-active #hcc-root .hcc-xx article.hcc-xx-slip .hcc-xx-slip-head .hcc-xx-eyebrow { grid-column: 1 !important; grid-row: 1 !important; font-size: 13pt !important; line-height: 1.2 !important; margin: 0 !important; }
+  html.xx-print-active #hcc-root .hcc-xx article.hcc-xx-slip h2.hcc-xx-slip-title { grid-column: 1 / -1 !important; grid-row: 2 !important; font-size: 27pt !important; line-height: 1.18 !important; margin: 0 !important; }
+  html.xx-print-active #hcc-root .hcc-xx article.hcc-xx-slip .hcc-xx-badges { grid-column: 2 !important; grid-row: 1 !important; margin: 0 !important; flex-wrap: wrap !important; }
+  html.xx-print-active #hcc-root .hcc-xx article.hcc-xx-slip .hcc-xx-grade,
+  html.xx-print-active #hcc-root .hcc-xx article.hcc-xx-slip .hcc-xx-cung { font-size: 12pt !important; line-height: 1.2 !important; padding: 1px 9px !important; }
+  html.xx-print-active #hcc-root .hcc-xx article.hcc-xx-slip .hcc-xx-asker { font-size: calc(12pt * var(--xx-print-scale)) !important; flex: 0 0 auto !important; margin: 0 !important; padding: 4px 10px !important; line-height: 1.35 !important; overflow-wrap: anywhere !important; }
+  html.xx-print-active #hcc-root .hcc-xx article.hcc-xx-slip .hcc-xx-asker.xx-print-duplicate { display: none !important; }
+  html.xx-print-active #hcc-root .hcc-xx article.hcc-xx-slip h3.hcc-xx-sec-h { font-size: calc(16.5pt * var(--xx-print-scale)) !important; line-height: 1.2 !important; margin: 0 0 4px !important; padding: 0 0 2px !important; }
+  html.xx-print-active #hcc-root .hcc-xx article.hcc-xx-slip .hcc-xx-poem-col h4,
+  html.xx-print-active #hcc-root .hcc-xx article.hcc-xx-slip .hcc-xx-mini h4 { font-size: calc(13.5pt * var(--xx-print-scale)) !important; line-height: 1.2 !important; margin: 0 0 2px !important; }
+  html.xx-print-active #hcc-root .hcc-xx article.hcc-xx-slip .hcc-xx-poem-grid { display: grid !important; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important; gap: 12px !important; padding: 6px 11px !important; margin: 0 !important; }
+  html.xx-print-active #hcc-root .hcc-xx article.hcc-xx-slip .hcc-xx-poem-lines,
+  html.xx-print-active #hcc-root .hcc-xx article.hcc-xx-slip .hcc-xx-poem-lines span { font-size: calc(13.5pt * var(--xx-print-poem, var(--xx-print-scale))) !important; line-height: 1.32 !important; margin: 0 !important; padding: 0 !important; text-indent: 0 !important; letter-spacing: normal !important; }
+  html.xx-print-active #hcc-root .hcc-xx article.hcc-xx-slip .hcc-xx-luan-text,
+  html.xx-print-active #hcc-root .hcc-xx article.hcc-xx-slip .hcc-xx-luan-lv-text,
+  html.xx-print-active #hcc-root .hcc-xx article.hcc-xx-slip .hcc-xx-mini p,
+  html.xx-print-active #hcc-root .hcc-xx article.hcc-xx-slip .hcc-xx-story { font-size: calc(13pt * var(--xx-print-scale)) !important; line-height: 1.38 !important; margin: 0 !important; overflow-wrap: break-word !important; }
+  html.xx-print-active #hcc-root .hcc-xx article.hcc-xx-slip .hcc-xx-luan-lv { margin: 6px 0 0 !important; padding: 6px 11px !important; }
+  html.xx-print-active #hcc-root .hcc-xx article.hcc-xx-slip .hcc-xx-luan-lv-tag { font-size: calc(14pt * var(--xx-print-scale)) !important; line-height: 1.2 !important; margin: 0 0 3px !important; }
+  html.xx-print-active #hcc-root .hcc-xx article.hcc-xx-slip .hcc-xx-luan-q { font-size: calc(12pt * var(--xx-print-scale)) !important; line-height: 1.35 !important; margin: 0 0 3px !important; overflow-wrap: anywhere !important; }
+  html.xx-print-active #hcc-root .hcc-xx article.hcc-xx-slip .hcc-xx-box-grid { display: grid !important; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important; gap: 10px !important; width: 100% !important; margin: 0 !important; }
+  html.xx-print-active #hcc-root .hcc-xx article.hcc-xx-slip .hcc-xx-mini { padding: 5px 11px !important; width: auto !important; margin: 0 !important; }
+  html.xx-print-active #hcc-root .hcc-xx article.hcc-xx-slip .xx-print-pair .hcc-xx-box-grid { grid-template-columns: minmax(0, 1fr) !important; grid-template-rows: 1fr 1fr !important; gap: 6px !important; }
+  html.xx-print-active #hcc-root .hcc-xx article.hcc-xx-slip .xx-print-pair > .xx-print-story { display: block !important; }
+  html.xx-print-active #hcc-root .hcc-xx article.hcc-xx-slip .hcc-xx-ledger { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 0 12px !important; margin: 0 !important; }
+  html.xx-print-active #hcc-root .hcc-xx article.hcc-xx-slip .hcc-xx-row-item { font-size: calc(11.5pt * var(--xx-print-scale)) !important; display: block !important; margin: 0 !important; padding: 2px 3px !important; line-height: 1.3 !important; min-width: 0 !important; overflow-wrap: break-word !important; }
+  html.xx-print-active #hcc-root .hcc-xx article.hcc-xx-slip .hcc-xx-row-k { display: inline !important; min-width: 0 !important; }
+  html.xx-print-active #hcc-root .hcc-xx article.hcc-xx-slip .hcc-xx-row-k::after { content: ": " !important; }
+  html.xx-print-active #hcc-root .hcc-xx article.hcc-xx-slip .hcc-xx-row-item .hcc-xx-row-v { display: inline !important; font-size: inherit !important; line-height: inherit !important; }
+  html.xx-print-active #hcc-root .hcc-xx article.hcc-xx-slip .hcc-xx-focus { margin: 0 !important; padding: 4px 9px !important; }
+  html.xx-print-active #hcc-root .hcc-xx article.hcc-xx-slip .hcc-xx-focus-tag { font-size: calc(13.5pt * var(--xx-print-scale)) !important; line-height: 1.2 !important; margin: 0 0 1px !important; }
+  html.xx-print-active #hcc-root .hcc-xx article.hcc-xx-slip .hcc-xx-details { margin: 4px 0 0 !important; }
+  html.xx-print-active #hcc-root .hcc-xx article.hcc-xx-slip .hcc-xx-details-inner { padding: 2px 9px !important; }
+}
+
+/* Screen: align all text with the inner text of boxed sections. */
+@media screen {
+  #hcc-root .hcc-xx article.hcc-xx-slip { --xx-screen-inset: 16px; padding-left: 36px !important; padding-right: 36px !important; }
+  #hcc-root .hcc-xx article.hcc-xx-slip .hcc-xx-slip-head,
+  #hcc-root .hcc-xx article.hcc-xx-slip h3.hcc-xx-sec-h,
+  #hcc-root .hcc-xx article.hcc-xx-slip .hcc-xx-luan-text,
+  #hcc-root .hcc-xx article.hcc-xx-slip .hcc-xx-slip-body > .hcc-xx-sec > .hcc-xx-story,
+  #hcc-root .hcc-xx article.hcc-xx-slip .hcc-xx-sec > .hcc-xx-ledger,
+  #hcc-root .hcc-xx article.hcc-xx-slip .hcc-xx-slip-actions {
+    padding-left: var(--xx-screen-inset) !important;
+    padding-right: var(--xx-screen-inset) !important;
+  }
+  #hcc-root .hcc-xx article.hcc-xx-slip .hcc-xx-poem-grid,
+  #hcc-root .hcc-xx article.hcc-xx-slip .hcc-xx-mini {
+    padding-left: calc(var(--xx-screen-inset) - 1px) !important;
+    padding-right: calc(var(--xx-screen-inset) - 1px) !important;
+  }
+  #hcc-root .hcc-xx article.hcc-xx-slip .hcc-xx-luan-lv {
+    padding-left: calc(var(--xx-screen-inset) - 4px) !important;
+    padding-right: calc(var(--xx-screen-inset) - 1.5px) !important;
+  }
+  #hcc-root .hcc-xx article.hcc-xx-slip .hcc-xx-focus {
+    padding-left: calc(var(--xx-screen-inset) - 1.5px) !important;
+    padding-right: calc(var(--xx-screen-inset) - 1.5px) !important;
+  }
+  #hcc-root .hcc-xx article.hcc-xx-slip .hcc-xx-asker {
+    padding-left: calc(var(--xx-screen-inset) - 3px) !important;
+    padding-right: var(--xx-screen-inset) !important;
+  }
+  #hcc-root .hcc-xx article.hcc-xx-slip .hcc-xx-details summary,
+  #hcc-root .hcc-xx article.hcc-xx-slip .hcc-xx-details-inner {
+    padding-left: calc(var(--xx-screen-inset) - 1px) !important;
+    padding-right: calc(var(--xx-screen-inset) - 1px) !important;
+  }
+  #hcc-root .hcc-xx article.hcc-xx-slip .hcc-xx-row-item {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+  #hcc-root .hcc-xx article.hcc-xx-slip .hcc-xx-focus > .hcc-xx-story {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+}
+@media screen and (max-width: 619px) {
+  #hcc-root .hcc-xx article.hcc-xx-slip { --xx-screen-inset: 10px; padding-left: 12px !important; padding-right: 12px !important; }
+}
+
+@media print {
+  html.xx-print-active #hcc-root .hcc-xx article.hcc-xx-slip .xx-print-pair > .xx-print-story {
+    padding: 4px 11px !important;
+    background: rgba(255, 249, 235, .52) !important;
+    border: 1px solid rgba(159, 117, 57, .3) !important;
+    border-radius: 4px !important;
+  }
+}
