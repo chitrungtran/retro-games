@@ -603,23 +603,14 @@
       }
 
       // Wire slip action buttons
-      var dlBtn = els.slipMount.querySelector('#xx-dl-png');
+      var printBtn = els.slipMount.querySelector('#xx-print-slip');
       var shareBtn = els.slipMount.querySelector('#xx-share-link');
       var againBtn = els.slipMount.querySelector('#xx-again-btn');
       var toast = els.slipMount.querySelector('#xx-toast');
 
-      if (dlBtn) {
-        dlBtn.addEventListener('click', function () {
-          dlBtn.disabled = true;
-          dlBtn.textContent = 'Đang tạo ảnh…';
-          downloadSlipPng(lot, state).then(function () {
-            toast.textContent = 'Đã tải ảnh lá xăm số ' + lot.id + ' (1080×1620 PNG).';
-          }).catch(function () {
-            toast.textContent = 'Không tạo được ảnh trên trình duyệt này.';
-          }).finally(function () {
-            dlBtn.disabled = false;
-            dlBtn.textContent = 'Tải ảnh lá xăm (PNG)';
-          });
+      if (printBtn) {
+        printBtn.addEventListener('click', function () {
+          window.print();
         });
       }
 
@@ -918,7 +909,7 @@
             topicsHtml +
           '</div>' +
           '<div class="hcc-xx-slip-actions">' +
-            '<button type="button" class="hcc-xx-btn hcc-xx-btn-sm" id="xx-dl-png">Tải ảnh lá xăm (PNG)</button>' +
+            '<button type="button" class="hcc-xx-btn hcc-xx-btn-sm" id="xx-print-slip">In / Lưu PDF</button>' +
             '<button type="button" class="hcc-xx-btn is-ghost hcc-xx-btn-sm" id="xx-share-link">Chia sẻ link</button>' +
             '<button type="button" class="hcc-xx-btn is-ghost hcc-xx-btn-sm" id="xx-again-btn">Xin quẻ khác</button>' +
           '</div>' +
@@ -1158,6 +1149,104 @@
   }
 
 
+
+/* Isolate the open fortune card for printing, including Ctrl+P. */
+(function () {
+  var active = false;
+  var hidden = [];
+  var path = [];
+  var detailsState = [];
+  var expanded = [];
+
+  function restore() {
+    if (!active) return;
+    hidden.forEach(function (el) { el.classList.remove('xx-print-hide'); });
+    path.forEach(function (el) { el.classList.remove('xx-print-path'); });
+    expanded.forEach(function (item) {
+      item.el.style.removeProperty('--xx-print-zoom');
+      item.el.style.removeProperty('width');
+      item.el.style.removeProperty('max-width');
+    });
+    detailsState.forEach(function (item) { item.el.open = item.open; });
+    document.documentElement.classList.remove('xx-print-active');
+    hidden = []; path = []; detailsState = []; expanded = [];
+    active = false;
+  }
+
+  function prepare() {
+    restore();
+    var wrap = document.querySelector('#hcc-root .hcc-xx-slip-wrap:not(.hcc-xx-hidden)');
+    var card = wrap && wrap.querySelector('.hcc-xx-slip');
+    if (!card) return;
+
+    active = true;
+    var node = card;
+    while (node && node !== document.documentElement) {
+      var parent = node.parentElement;
+      if (!parent) break;
+      Array.prototype.forEach.call(parent.children, function (sibling) {
+        if (sibling !== node && !/^(STYLE|LINK|SCRIPT)$/.test(sibling.tagName)) {
+          sibling.classList.add('xx-print-hide');
+          hidden.push(sibling);
+        }
+      });
+      parent.classList.add('xx-print-path');
+      path.push(parent);
+      node = parent;
+    }
+    card.querySelectorAll('details').forEach(function (d) {
+      detailsState.push({ el: d, open: d.open });
+      d.open = true;
+    });
+    document.documentElement.classList.add('xx-print-active');
+
+    // Measure under print rules before the browser paginates the document.
+    var savedMedia = [];
+    Array.prototype.forEach.call(document.styleSheets, function (sheet) {
+      var rules;
+      try { rules = sheet.cssRules; } catch (e) { return; }
+      if (!rules) return;
+      Array.prototype.forEach.call(rules, function (rule) {
+        if (rule.type === CSSRule.MEDIA_RULE &&
+            rule.cssText.indexOf('xx-print-active') !== -1) {
+          savedMedia.push({ rule: rule, media: rule.media.mediaText });
+          rule.media.mediaText = 'all';
+        }
+      });
+    });
+    try {
+      var pxPerMm = 96 / 25.4;
+      var width = 186 * pxPerMm;
+      var height = 273 * pxPerMm;
+      card.style.setProperty('width', width + 'px', 'important');
+      card.style.setProperty('max-width', width + 'px', 'important');
+      expanded.push({ el: card });
+      card.style.removeProperty('--xx-print-zoom');
+      var actual = card.getBoundingClientRect().height;
+      if (actual > height - 4) {
+        var scale = Math.max(.5, (height - 8) / actual);
+        // Recalculate because the wider pre-zoom layout reflows to fewer lines.
+        for (var i = 0; i < 3; i++) {
+          card.style.setProperty('width', (width / scale) + 'px', 'important');
+          card.style.setProperty('max-width', (width / scale) + 'px', 'important');
+          var h = card.getBoundingClientRect().height;
+          var next = Math.min(1, (height - 8) / h);
+          if (Math.abs(next - scale) < .005) { scale = Math.min(scale, next); break; }
+          scale = next;
+        }
+        card.style.setProperty('--xx-print-zoom', scale.toFixed(4));
+        card.style.setProperty('width', (width / Number(scale.toFixed(4))) + 'px', 'important');
+        card.style.setProperty('max-width', (width / Number(scale.toFixed(4))) + 'px', 'important');
+      }
+    } finally {
+      savedMedia.forEach(function (item) { item.rule.media.mediaText = item.media; });
+    }
+  }
+
+  window.addEventListener('beforeprint', prepare);
+  window.addEventListener('afterprint', restore);
+})();
+
 /* Keep separators only between phrases on the same line. */
 (function () {
   function tidySeparators() {
@@ -1187,7 +1276,7 @@
   else begin();
 
   // Load the matching stylesheet while preserving the existing Blogger embed URLs.
-  var cssVersion = '9041d53e';
+  var cssVersion = '0f0cdf56';
   document.querySelectorAll('link[rel="stylesheet"]').forEach(function (link) {
     var href = link.getAttribute('href') || '';
     if (!/\/huyencocac\/xinxam\/xinxam\.css(?:\?|$)/.test(href)) return;

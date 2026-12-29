@@ -931,3 +931,228 @@
   #hcc-root .hcc-xx .hcc-xx-keo-panel .hcc-xx-keo-arena { gap: 14px; }
   #hcc-root .hcc-xx .hcc-xx-keo-panel { padding-left: 10px; padding-right: 10px; }
 }
+
+/* Print only the fortune slip on one A4 portrait page. */
+@page {
+  size: A4 portrait;
+  margin: 12mm;
+}
+@media print {
+  html.xx-print-active {
+    background: #fff !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: auto !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    height: auto !important;
+  }
+  html.xx-print-active .xx-print-hide {
+    display: none !important;
+  }
+  html.xx-print-active .xx-print-path {
+    display: block !important;
+    position: static !important;
+    inset: auto !important;
+    float: none !important;
+    box-sizing: border-box !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    outline: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    overflow: visible !important;
+    transform: none !important;
+    filter: none !important;
+    perspective: none !important;
+    contain: none !important;
+    clip-path: none !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    animation: none !important;
+    transition: none !important;
+    zoom: 1 !important;
+  }
+  html.xx-print-active .xx-print-path::before,
+  html.xx-print-active .xx-print-path::after,
+  html.xx-print-active #hcc-root .hcc-xx .hcc-xx-slip-actions,
+  html.xx-print-active #hcc-root .hcc-xx .hcc-xx-slip button,
+  html.xx-print-active #hcc-root .hcc-xx .hcc-xx-toast {
+    display: none !important;
+    content: none !important;
+  }
+  html.xx-print-active #hcc-root .hcc-xx .hcc-xx-slip,
+  html.xx-print-active #hcc-root .hcc-xx .hcc-xx-slip * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    animation: none !important;
+    transition: none !important;
+    text-shadow: none !important;
+    box-sizing: border-box !important;
+  }
+  html.xx-print-active #hcc-root .hcc-xx .hcc-xx-slip {
+    display: block !important;
+    position: relative !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 7mm 8mm 6mm !important;
+    background-color: #f5ead2 !important;
+    background-image: linear-gradient(180deg, #f8eed8 0%, #f1e1bf 100%) !important;
+    color: #2a1c12 !important;
+    border: 1.5pt solid #9f7539 !important;
+    border-radius: 4px !important;
+    box-shadow: inset 0 0 0 3px #f5ead2, inset 0 0 0 4px #a53429 !important;
+    overflow: visible !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+    --xx-print-scale: 1;
+    zoom: var(--xx-print-zoom, 1);
+  }
+  html.xx-print-active #hcc-root .hcc-xx .hcc-xx-slip .hcc-xx-slip-head {
+    display: flex !important;
+    align-items: center !important;
+    gap: 12px !important;
+    margin: 0 !important;
+    padding: 0 0 8px !important;
+    background: transparent !important;
+    border: 0 !important;
+    border-bottom: 1px solid rgba(155, 38, 30, .4) !important;
+    box-shadow: none !important;
+  }
+  html.xx-print-active #hcc-root .hcc-xx .hcc-xx-slip .hcc-xx-head-meta {
+    display: block !important;
+  }
+  html.xx-print-active #hcc-root .hcc-xx .hcc-xx-slip .hcc-xx-seal {
+    display: flex !important;
+    width: 52px !important;
+    height: 52px !important;
+    box-shadow: inset 0 0 0 2px #b53228, inset 0 0 0 3px rgba(255, 232, 180, .4) !important;
+  }
+  html.xx-print-active #hcc-root .hcc-xx .hcc-xx-slip .hcc-xx-seal-n {
+    font-size: 19pt !important;
+    line-height: 1 !important;
+  }
+  html.xx-print-active #hcc-root .hcc-xx .hcc-xx-slip .hcc-xx-seal-l {
+    font-size: 9pt !important;
+    line-height: 1 !important;
+    margin-top: 2px !important;
+  }
+  html.xx-print-active #hcc-root .hcc-xx .hcc-xx-slip h2.hcc-xx-slip-title {
+    font-size: 21pt !important;
+    line-height: 1.2 !important;
+    margin: 0 0 4px !important;
+    padding: 0 !important;
+    border: 0 !important;
+  }
+  html.xx-print-active #hcc-root .hcc-xx .hcc-xx-slip .hcc-xx-slip-head .hcc-xx-eyebrow {
+    font-size: 10.5pt !important;
+    line-height: 1.25 !important;
+    margin: 0 0 2px !important;
+  }
+  html.xx-print-active #hcc-root .hcc-xx .hcc-xx-slip .hcc-xx-badges {
+    display: flex !important;
+    margin: 0 !important;
+  }
+  html.xx-print-active #hcc-root .hcc-xx .hcc-xx-slip .hcc-xx-grade,
+  html.xx-print-active #hcc-root .hcc-xx .hcc-xx-slip .hcc-xx-cung {
+    font-size: 10pt !important;
+    line-height: 1.25 !important;
+    padding: 2px 8px !important;
+  }
+  html.xx-print-active #hcc-root .hcc-xx .hcc-xx-slip .hcc-xx-asker {
+    margin: 8px 0 0 !important;
+    padding: 4px 8px !important;
+    font-size: calc(10pt * var(--xx-print-scale)) !important;
+    line-height: 1.35 !important;
+    overflow-wrap: anywhere !important;
+  }
+  html.xx-print-active #hcc-root .hcc-xx .hcc-xx-slip .hcc-xx-sec {
+    margin: 10px 0 0 !important;
+    break-inside: avoid !important;
+  }
+  html.xx-print-active #hcc-root .hcc-xx .hcc-xx-slip h3.hcc-xx-sec-h {
+    font-size: calc(14pt * var(--xx-print-scale)) !important;
+    line-height: 1.25 !important;
+    margin: 0 0 5px !important;
+    padding: 0 0 3px !important;
+  }
+  html.xx-print-active #hcc-root .hcc-xx .hcc-xx-slip h4 {
+    font-size: calc(12pt * var(--xx-print-scale)) !important;
+    line-height: 1.25 !important;
+    margin: 0 0 3px !important;
+    padding: 0 !important;
+  }
+  html.xx-print-active #hcc-root .hcc-xx .hcc-xx-slip .hcc-xx-poem-grid {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 14px !important;
+    padding: 8px 10px !important;
+  }
+  html.xx-print-active #hcc-root .hcc-xx .hcc-xx-slip .hcc-xx-poem-lines,
+  html.xx-print-active #hcc-root .hcc-xx .hcc-xx-slip .hcc-xx-poem-lines span {
+    margin: 0 !important;
+    font-size: calc(12pt * var(--xx-print-scale)) !important;
+    line-height: 1.45 !important;
+  }
+  html.xx-print-active #hcc-root .hcc-xx .hcc-xx-slip .hcc-xx-box-grid {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 8px !important;
+    margin-top: 8px !important;
+  }
+  html.xx-print-active #hcc-root .hcc-xx .hcc-xx-slip .hcc-xx-mini {
+    padding: 6px 10px !important;
+  }
+  html.xx-print-active #hcc-root .hcc-xx .hcc-xx-slip .hcc-xx-mini p,
+  html.xx-print-active #hcc-root .hcc-xx .hcc-xx-slip .hcc-xx-story {
+    margin: 0 !important;
+    font-size: calc(11pt * var(--xx-print-scale)) !important;
+    line-height: 1.4 !important;
+  }
+  html.xx-print-active #hcc-root .hcc-xx .hcc-xx-slip .hcc-xx-ledger {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 0 !important;
+    margin: 0 !important;
+  }
+  html.xx-print-active #hcc-root .hcc-xx .hcc-xx-slip .hcc-xx-row-item {
+    display: flex !important;
+    gap: 10px !important;
+    margin: 0 !important;
+    padding: 3px 4px !important;
+    font-size: calc(10.5pt * var(--xx-print-scale)) !important;
+    line-height: 1.35 !important;
+    break-inside: avoid !important;
+  }
+  html.xx-print-active #hcc-root .hcc-xx .hcc-xx-slip .hcc-xx-row-item .hcc-xx-row-v {
+    font-size: inherit !important;
+    line-height: inherit !important;
+  }
+  html.xx-print-active #hcc-root .hcc-xx .hcc-xx-slip .hcc-xx-row-k {
+    flex: 0 0 28mm !important;
+    min-width: 28mm !important;
+  }
+  html.xx-print-active #hcc-root .hcc-xx .hcc-xx-slip .hcc-xx-focus {
+    margin: 5px 0 0 !important;
+    padding: 5px 8px !important;
+  }
+  html.xx-print-active #hcc-root .hcc-xx .hcc-xx-slip .hcc-xx-focus-tag {
+    font-size: calc(11pt * var(--xx-print-scale)) !important;
+    line-height: 1.3 !important;
+  }
+  html.xx-print-active #hcc-root .hcc-xx .hcc-xx-slip .hcc-xx-details {
+    margin-top: 5px !important;
+  }
+  html.xx-print-active #hcc-root .hcc-xx .hcc-xx-slip .hcc-xx-details summary {
+    display: none !important;
+  }
+}
