@@ -1157,7 +1157,7 @@
   }
 }
 
-/* ---------- Luận giải + Đối chiếu ---------- */
+/* ---------- Luận giải ---------- */
 .hcc-xx-luan-text {
   margin: 0; font-family: "Lora", "Noto Serif", Georgia, serif;
   font-size: 18px; line-height: 1.75; color: #2a1a10; font-weight: 500; text-align: left;
@@ -1180,24 +1180,6 @@
   margin: 0; font-family: "Lora", "Noto Serif", Georgia, serif;
   font-size: 17.5px; line-height: 1.72; color: #2a1a10; font-weight: 500;
 }
-.hcc-xx-doichieu {
-  margin-top: 12px; padding: 10px 14px 11px;
-  border: 1px solid rgba(159, 117, 57, .5); background: rgba(201, 164, 92, .12);
-  border-radius: 4px; text-align: left;
-}
-.hcc-xx-doichieu-tag {
-  display: block; margin-bottom: 4px;
-  font-family: "Cormorant Garamond", "Lora", serif; font-weight: 700; font-size: 17px;
-  line-height: 1.35; color: #6c4b1e;
-}
-.hcc-xx-doichieu p {
-  margin: 0; font-family: "Lora", "Noto Serif", Georgia, serif;
-  font-size: 16.5px; line-height: 1.68; color: #2a1a10; font-weight: 500;
-}
-.hcc-xx-doichieu-links {
-  margin: 10px 0 0; font-size: 15px; line-height: 1.6; color: #5d4735; text-align: left;
-}
-.hcc-xx-doichieu-links a { color: #8c271f; text-decoration: underline; text-underline-offset: 2px; }
 #hcc-root .hcc-xx .hcc-xx-slip .hcc-xx-luan-text,
 #hcc-root .hcc-xx .hcc-xx-slip .hcc-xx-luan-lv-text { color: #2a1a10 !important; }
 
@@ -1255,6 +1237,4 @@
   html.xx-print-active #hcc-root .hcc-xx .hcc-xx-slip .hcc-xx-luan-lv-text {
     font-size: calc(10.5pt * var(--xx-print-scale)) !important; line-height: 1.45 !important;
   }
-  html.xx-print-active #hcc-root .hcc-xx .hcc-xx-slip .hcc-xx-doichieu,
-  html.xx-print-active #hcc-root .hcc-xx .hcc-xx-slip .hcc-xx-doichieu-links { display: none !important; }
 }

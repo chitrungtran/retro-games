@@ -37,7 +37,7 @@
     { id: 'tim-kiem',   label: 'Tìm người & Tìm vật',         keys: ['Tìm người', 'Vật thất'] }
   ];
 
-  // ---------- Audio Engine (reusing Tarot SFX architecture + iOS unlock) ----------
+  // ---------- Audio Engine ----------
   function createXinXamSfx(baseUrl) {
     var SFX_KEY = 'hcc_xinxam_sfx';
     var AMB_KEY = 'hcc_xinxam_amb';
@@ -822,140 +822,6 @@
     }).join('');
   }
 
-  // ---------- Đối chiếu với lá số của bạn ----------
-  // Only the Tarot page persists a reusable result: localStorage "hcc_tarot_today"
-  // = {d:"YYYY-MM-DD" (local date), id:<card id>, r:<reversed>} for the daily one-card draw.
-  // Bát Tự, Tử Vi, Thần Số Học and Luận tổng hợp store only the Google sign-in token (hcc_google_idt).
-  var TAROT_CARDS = {
-    'major-00-fool': ['Chàng Khờ', 'khởi đầu · hồn nhiên · tự do', 'liều lĩnh · thiếu chuẩn bị · do dự', 'm', 'n'],
-    'major-01-magician': ['Nhà Ảo Thuật', 'ý chí · tài năng · biến ý thành việc', 'mánh khóe · phân tán · tài chưa dùng', 'p', 'n'],
-    'major-02-high-priestess': ['Nữ Tư Tế', 'trực giác · bí ẩn · tĩnh lặng', 'phớt lờ linh cảm · bí mật · rối lòng', 'm', 'n'],
-    'major-03-empress': ['Hoàng Hậu', 'sung túc · nuôi dưỡng · sáng tạo', 'lệ thuộc · bỏ bê bản thân · bế tắc sáng tạo', 'p', 'n'],
-    'major-04-emperor': ['Hoàng Đế', 'quyền lực · kỷ luật · trật tự', 'độc đoán · cứng nhắc · mất kiểm soát', 'p', 'n'],
-    'major-05-hierophant': ['Giáo Hoàng', 'truyền thống · thầy dạy · niềm tin', 'phá lệ · nghi ngờ khuôn phép · lối riêng', 'm', 'm'],
-    'major-06-lovers': ['Tình Nhân', 'tình yêu · hòa hợp · lựa chọn', 'lệch nhịp · phân vân · giá trị trái ngược', 'p', 'n'],
-    'major-07-chariot': ['Cỗ Xe', 'quyết tâm · chiến thắng · làm chủ', 'mất phương hướng · nóng vội · giằng co', 'p', 'n'],
-    'major-08-strength': ['Sức Mạnh', 'can đảm · nhẫn nại · mềm mà mạnh', 'tự ti · nóng giận · kiệt sức', 'p', 'n'],
-    'major-09-hermit': ['Ẩn Sĩ', 'chiêm nghiệm · cô tịch · soi sáng', 'cô lập · lạc lõng · né tránh', 'm', 'n'],
-    'major-10-wheel-of-fortune': ['Bánh Xe Số Phận', 'vận chuyển · bước ngoặt · may mắn', 'trắc trở · vòng lặp · cưỡng cầu', 'p', 'n'],
-    'major-11-justice': ['Công Lý', 'công bằng · sự thật · nhân quả', 'thiên lệch · né trách nhiệm · bất công', 'm', 'n'],
-    'major-12-hanged-man': ['Người Treo Ngược', 'tạm dừng · buông bỏ · góc nhìn mới', 'trì trệ · hy sinh vô ích · cố chấp', 'm', 'n'],
-    'major-13-death': ['Cái Chết', 'kết thúc · chuyển hóa · khởi sinh', 'níu kéo · sợ thay đổi · dây dưa', 'm', 'n'],
-    'major-14-temperance': ['Tiết Chế', 'cân bằng · điều độ · hòa hợp', 'mất cân bằng · thái quá · vội vàng', 'p', 'n'],
-    'major-15-devil': ['Ác Quỷ', 'ràng buộc · cám dỗ · ham muốn', 'giải thoát · tỉnh ngộ · cắt bỏ', 'n', 'm'],
-    'major-16-tower': ['Tòa Tháp', 'biến cố · sụp đổ · thức tỉnh', 'né tránh đổ vỡ · thay đổi âm ỉ · dư chấn', 'n', 'n'],
-    'major-17-star': ['Ngôi Sao', 'hy vọng · chữa lành · niềm tin', 'mất niềm tin · nản lòng · mơ hồ', 'p', 'n'],
-    'major-18-moon': ['Mặt Trăng', 'mơ hồ · lo âu · tiềm thức', 'sáng tỏ dần · vượt nỗi sợ · lộ điều giấu', 'n', 'm'],
-    'major-19-sun': ['Mặt Trời', 'niềm vui · thành công · rạng rỡ', 'niềm vui bị che · tự mãn · chậm trễ', 'p', 'm'],
-    'major-20-judgement': ['Phán Xét', 'thức tỉnh · tổng kết · lời gọi', 'tự trách · chần chừ · bỏ lỡ', 'm', 'n'],
-    'major-21-world': ['Thế Giới', 'trọn vẹn · hoàn thành · viên mãn', 'dang dở · thiếu mảnh ghép · chưa khép lại', 'p', 'm'],
-    'wands-01': ['Át Gậy', 'cảm hứng · khởi sự · tia lửa mới', 'chần chừ · hụt hứng · khởi đầu chậm', 'p', 'm'],
-    'wands-02': ['Hai Gậy', 'lên kế hoạch · tầm nhìn · lựa chọn hướng đi', 'sợ rủi ro · kế hoạch mơ hồ · ngại bước ra', 'm', 'n'],
-    'wands-03': ['Ba Gậy', 'mở rộng · chờ thành quả · nhìn xa', 'chậm trễ · thất vọng nhỏ · thiếu tầm nhìn', 'p', 'm'],
-    'wands-04': ['Bốn Gậy', 'ăn mừng · mái ấm · cột mốc', 'bất ổn trong nhà · lỡ hẹn vui · chuyển tiếp', 'p', 'n'],
-    'wands-05': ['Năm Gậy', 'cạnh tranh · va chạm · tranh luận', 'tránh xung đột · hòa giải · căng thẳng ngầm', 'n', 'm'],
-    'wands-06': ['Sáu Gậy', 'chiến thắng · được công nhận · tự tin', 'kiêu ngạo · thiếu ghi nhận · tụt hạng', 'p', 'm'],
-    'wands-07': ['Bảy Gậy', 'giữ vững lập trường · phòng thủ · kiên định', 'quá sức · buông xuôi · bị áp đảo', 'm', 'n'],
-    'wands-08': ['Tám Gậy', 'nhanh chóng · tin tức · tiến triển', 'trì hoãn · hấp tấp · lỡ nhịp', 'p', 'm'],
-    'wands-09': ['Chín Gậy', 'bền bỉ · cảnh giác · trận cuối', 'kiệt sức · đa nghi · muốn bỏ cuộc', 'm', 'n'],
-    'wands-10': ['Mười Gậy', 'gánh nặng · trách nhiệm · quá tải', 'buông bớt · ủy thác · sụp vì ôm đồm', 'n', 'm'],
-    'wands-11': ['Tiểu Đồng Gậy', 'nhiệt tình · tò mò · tin vui', 'bốc đồng · thiếu định hướng · tin trễ', 'm', 'n'],
-    'wands-12': ['Hiệp Sĩ Gậy', 'phiêu lưu · hành động · nhiệt huyết', 'nóng nảy · bỏ dở · liều lĩnh', 'p', 'n'],
-    'wands-13': ['Hoàng Hậu Gậy', 'tự tin · ấm áp · cuốn hút', 'đố kỵ · thiếu tự tin · thất thường', 'p', 'n'],
-    'wands-14': ['Vua Gậy', 'lãnh đạo · tầm nhìn · dám làm', 'áp đặt · kỳ vọng quá cao · nóng giận', 'p', 'n'],
-    'cups-01': ['Át Cốc', 'tình cảm mới · mở lòng · cảm xúc tràn đầy', 'kìm nén · cạn cảm xúc · tình cảm chưa tới', 'p', 'n'],
-    'cups-02': ['Hai Cốc', 'gắn kết · đồng điệu · hòa hợp', 'rạn nứt · lệch nhịp · mất cân bằng', 'p', 'n'],
-    'cups-03': ['Ba Cốc', 'hội ngộ · bạn bè · ăn mừng', 'tiệc tàn · người thứ ba · xa bạn bè', 'p', 'n'],
-    'cups-04': ['Bốn Cốc', 'chán nản · hờ hững · nhìn vào trong', 'tỉnh lại · đón cơ hội · thôi than vãn', 'n', 'm'],
-    'cups-05': ['Năm Cốc', 'mất mát · tiếc nuối · buồn bã', 'chấp nhận · chữa lành · bước tiếp', 'n', 'm'],
-    'cups-06': ['Sáu Cốc', 'hoài niệm · kỷ niệm · trong trẻo', 'kẹt trong quá khứ · trưởng thành · buông', 'm', 'm'],
-    'cups-07': ['Bảy Cốc', 'nhiều lựa chọn · mộng tưởng · ảo ảnh', 'tỉnh táo · quyết định rõ · bớt mơ mộng', 'm', 'm'],
-    'cups-08': ['Tám Cốc', 'rời đi · tìm ý nghĩa · buông bỏ', 'sợ rời đi · lưỡng lự · quay lại', 'm', 'm'],
-    'cups-09': ['Chín Cốc', 'mãn nguyện · điều ước · hài lòng', 'tham lam · thỏa mãn hời hợt · chưa toại nguyện', 'p', 'm'],
-    'cups-10': ['Mười Cốc', 'hạnh phúc gia đình · viên mãn · bình yên', 'bất hòa · kỳ vọng lệch · gia đạo xáo trộn', 'p', 'n'],
-    'cups-11': ['Tiểu Đồng Cốc', 'tin nhắn tình cảm · nhạy cảm · mơ mộng', 'non nớt cảm xúc · hờn dỗi · thiếu thực tế', 'm', 'n'],
-    'cups-12': ['Hiệp Sĩ Cốc', 'lãng mạn · lời mời · theo tiếng gọi trái tim', 'thất hứa · ảo tưởng · tâm trạng thất thường', 'p', 'n'],
-    'cups-13': ['Hoàng Hậu Cốc', 'thấu cảm · dịu dàng · trực giác', 'ủy mị · phụ thuộc cảm xúc · kiệt sức vì người khác', 'p', 'n'],
-    'cups-14': ['Vua Cốc', 'điềm tĩnh · bao dung · làm chủ cảm xúc', 'thao túng cảm xúc · lạnh lùng · thất thường', 'p', 'n'],
-    'swords-01': ['Át Kiếm', 'sáng suốt · sự thật · đột phá', 'rối trí · hiểu lầm · lời lẽ gây tổn thương', 'p', 'n'],
-    'swords-02': ['Hai Kiếm', 'bế tắc · né tránh · cân nhắc', 'quá tải thông tin · bắt buộc chọn · lộ diện', 'm', 'n'],
-    'swords-03': ['Ba Kiếm', 'đau lòng · chia ly · tổn thương', 'hồi phục · tha thứ · vơi đi nỗi đau', 'n', 'm'],
-    'swords-04': ['Bốn Kiếm', 'nghỉ ngơi · hồi sức · tĩnh dưỡng', 'bồn chồn · kiệt sức · trở lại', 'm', 'n'],
-    'swords-05': ['Năm Kiếm', 'thắng thua · bất hòa · cái giá phải trả', 'làm hòa · hối tiếc · buông tranh chấp', 'n', 'm'],
-    'swords-06': ['Sáu Kiếm', 'chuyển đi · vượt qua · bình lặng dần', 'kẹt lại · chưa dứt được · hành lý cũ', 'm', 'n'],
-    'swords-07': ['Bảy Kiếm', 'mưu lược · lén lút · tự mình xoay xở', 'thú nhận · lộ chuyện · đổi chiến thuật', 'm', 'n'],
-    'swords-08': ['Tám Kiếm', 'tự trói · bế tắc · cảm giác bất lực', 'thoát ra · nhìn lại · tự giải phóng', 'n', 'm'],
-    'swords-09': ['Chín Kiếm', 'lo âu · mất ngủ · suy nghĩ quá nhiều', 'vơi lo âu · nhờ giúp đỡ · thấy hy vọng', 'n', 'm'],
-    'swords-10': ['Mười Kiếm', 'kết thúc đau · chạm đáy · khép lại', 'hồi sinh · vượt qua · không thể tệ hơn', 'n', 'm'],
-    'swords-11': ['Tiểu Đồng Kiếm', 'tò mò · ham học · quan sát', 'nhiều chuyện · nói không giữ lời · hấp tấp', 'm', 'n'],
-    'swords-12': ['Hiệp Sĩ Kiếm', 'quyết liệt · nhanh nhạy · thẳng thắn', 'hấp tấp · gây hấn · bốc đồng', 'm', 'n'],
-    'swords-13': ['Hoàng Hậu Kiếm', 'minh mẫn · độc lập · thẳng thắn', 'lạnh lùng · cay nghiệt · khép kín', 'm', 'n'],
-    'swords-14': ['Vua Kiếm', 'công tâm · lý trí · thẩm quyền', 'lạm quyền · thao túng · cứng nhắc', 'm', 'n'],
-    'pentacles-01': ['Át Tiền', 'cơ hội tài chính · khởi đầu vững · thịnh vượng', 'lỡ cơ hội · tính toán sai · chi tiêu hoang', 'p', 'n'],
-    'pentacles-02': ['Hai Tiền', 'xoay xở · cân đối · linh hoạt', 'quá tải · rối tài chính · mất cân bằng', 'm', 'n'],
-    'pentacles-03': ['Ba Tiền', 'hợp tác · tay nghề · được ghi nhận', 'làm việc nhóm kém · ẩu · thiếu kế hoạch', 'p', 'n'],
-    'pentacles-04': ['Bốn Tiền', 'giữ của · an toàn · tiết kiệm', 'keo kiệt · bám víu · buông bớt', 'm', 'n'],
-    'pentacles-05': ['Năm Tiền', 'khó khăn · thiếu thốn · bị bỏ rơi', 'hồi phục · tìm được trợ giúp · qua cơn bĩ', 'n', 'm'],
-    'pentacles-06': ['Sáu Tiền', 'cho và nhận · hào phóng · công bằng', 'nợ nần · cho vay không sòng phẳng · ơn nghĩa ràng buộc', 'm', 'n'],
-    'pentacles-07': ['Bảy Tiền', 'kiên nhẫn · đầu tư dài hạn · chờ thu hoạch', 'nóng vội · kết quả kém · đầu tư sai chỗ', 'm', 'n'],
-    'pentacles-08': ['Tám Tiền', 'chăm chỉ · rèn nghề · tỉ mỉ', 'cầu toàn · làm qua loa · nhàm chán', 'p', 'm'],
-    'pentacles-09': ['Chín Tiền', 'tự chủ · sung túc · tận hưởng', 'phụ thuộc · hưởng thụ quá đà · thiếu độc lập', 'p', 'n'],
-    'pentacles-10': ['Mười Tiền', 'gia sản · bền vững · truyền thống gia đình', 'tranh chấp tài sản · bất ổn lâu dài · mâu thuẫn gia đình', 'p', 'n'],
-    'pentacles-11': ['Tiểu Đồng Tiền', 'học hỏi · cơ hội mới · chăm chỉ', 'lười học · thiếu thực tế · bỏ lỡ', 'p', 'm'],
-    'pentacles-12': ['Hiệp Sĩ Tiền', 'đều đặn · đáng tin · kiên trì', 'trì trệ · chậm chạp · bảo thủ', 'm', 'n'],
-    'pentacles-13': ['Hoàng Hậu Tiền', 'chu đáo · thực tế · vun vén', 'bỏ bê bản thân · lo toan quá mức · mất cân bằng', 'p', 'n'],
-    'pentacles-14': ['Vua Tiền', 'giàu có · thành đạt · vững vàng', 'tham lam · cứng nhắc · coi trọng vật chất', 'p', 'n']
-  };
-
-  function readTarotToday() {
-    try {
-      var saved = JSON.parse(localStorage.getItem('hcc_tarot_today') || 'null');
-      if (!saved || typeof saved.id !== 'string' || typeof saved.r !== 'boolean') return null;
-      var now = new Date();
-      var today = now.getFullYear() + '-' + ('0' + (now.getMonth() + 1)).slice(-2) + '-' + ('0' + now.getDate()).slice(-2);
-      if (saved.d !== today) return null;
-      var card = TAROT_CARDS[saved.id];
-      if (!card) return null;
-      return { name: card[0], kw: saved.r ? card[2] : card[1], reversed: saved.r, tone: saved.r ? card[4] : card[3] };
-    } catch (e) { return null; }
-  }
-
-  function buildDoiChieuHtml(lot) {
-    var tarot = readTarotToday();
-    if (!tarot) {
-      return '<p class="hcc-xx-doichieu-links">Muốn đối chiếu thêm: ' +
-        '<a href="https://huyencocac.blogspot.com/p/xem-bat-tu.html">Bát Tự</a> · ' +
-        '<a href="https://huyencocac.blogspot.com/p/than-so-hoc.html">Thần Số Học</a> · ' +
-        '<a href="https://huyencocac.blogspot.com/p/tarot.html">Tarot</a></p>';
-    }
-    var que = lot.hang === 'Thượng' ? 'p' : (lot.hang === 'Hạ' ? 'n' : 'm');
-    var hangLabel = lot.hang === 'Thượng' ? 'Thượng xăm' : (lot.hang === 'Hạ' ? 'Hạ xăm' : 'Trung xăm');
-    var s1 = 'Hôm nay bạn đã rút lá Tarot <strong>' + esc(tarot.name) + '</strong> (' + (tarot.reversed ? 'ngược' : 'xuôi') +
-      ': ' + esc(tarot.kw) + '). Tarot nói về trạng thái hiện tại của bạn, còn quẻ xăm nói về thời điểm và việc cụ thể đang hỏi; Bát Tự, Tử Vi hay Thần Số Học (nếu bạn đã xem) là nền tảng dài hạn.';
-    var s2;
-    if (tarot.tone === que) {
-      if (que === 'p') s2 = 'Hai bên cùng thuận: lá bài và ' + hangLabel + ' đều mở lối, cứ tự tin tiến tới nhưng vẫn giữ chừng mực.';
-      else if (que === 'n') s2 = 'Hai bên cùng nhắc một điều: lúc này nên chậm lại, giữ sức và chuẩn bị kỹ, đừng nóng vội.';
-      else s2 = 'Hai bên cùng ở thế vừa phải: cứ đi từng bước, kiên nhẫn chờ thời điểm chín muồi.';
-    } else if (tarot.tone === 'p' && que === 'n') {
-      s2 = 'Trạng thái hiện tại của bạn đang sáng, còn ' + hangLabel + ' chỉ nhắc riêng việc này lúc này nên chậm lại một nhịp; nền tinh thần tốt giúp bạn bình tĩnh chờ thời.';
-    } else if (tarot.tone === 'p') {
-      s2 = 'Trạng thái hiện tại của bạn đang sáng, còn ' + hangLabel + ' khuyên làm từng bước cho việc này; cứ giữ tinh thần tốt ấy mà tiến vừa phải.';
-    } else if (tarot.tone === 'n' && que === 'p') {
-      s2 = 'Trạng thái hiện tại của bạn đang nhiều thử thách, nhưng ' + hangLabel + ' mở lối thuận cho việc này; hãy tranh thủ thời điểm tốt và đừng để nỗi lo cản bước.';
-    } else if (tarot.tone === 'n') {
-      s2 = 'Trạng thái hiện tại của bạn đang nhiều thử thách; ' + hangLabel + ' cho thấy việc này vẫn có lối đi nếu bạn kiên nhẫn, làm chắc từng bước.';
-    } else if (que === 'p') {
-      s2 = 'Trạng thái hiện tại của bạn còn phân vân, nhưng ' + hangLabel + ' báo thời điểm thuận cho việc này; hãy dựa vào tín hiệu tốt của quẻ để quyết mà tiến, vẫn giữ chừng mực.';
-    } else {
-      s2 = 'Trạng thái hiện tại của bạn còn phân vân, và ' + hangLabel + ' khuyên lúc này nên thận trọng; cứ chuẩn bị kỹ rồi hãy hành động.';
-    }
-    return '<div class="hcc-xx-doichieu">' +
-      '<span class="hcc-xx-doichieu-tag">Đối chiếu với lá số của bạn</span>' +
-      '<p>' + s1 + ' ' + s2 + '</p>' +
-    '</div>';
-  }
-
   function renderSlipHtml(lot, st) {
     var gradeCls = lot.hang === 'Thượng' ? 'is-thuong' : (lot.hang === 'Hạ' ? 'is-ha' : 'is-trung');
     var topicObj = TOPICS.filter(function (t) { return t.id === st.topic; })[0] || TOPICS[0];
@@ -1006,7 +872,7 @@
       topicsHtml = '<div class="hcc-xx-focus"><span class="hcc-xx-focus-tag">Lời giải tổng quát</span><p class="hcc-xx-story">' + esc(lot.giaiChung) + '</p></div>';
     }
 
-    // Luận giải: general interpretation + chosen lĩnh vực (+ reconciliation block)
+    // Luận giải: general interpretation + chosen lĩnh vực
     var luanHtml = '';
     if (lot.luanGiai) {
       var lvChosen = topicObj.id !== 'chung';
@@ -1024,7 +890,6 @@
         '<h3 class="hcc-xx-sec-h">Luận giải</h3>' +
         '<p class="hcc-xx-luan-text">' + esc(lot.luanGiai) + '</p>' +
         lvBox +
-        buildDoiChieuHtml(lot) +
       '</div>';
     }
 
@@ -1433,7 +1298,7 @@
   else begin();
 
   // Load the matching stylesheet while preserving the existing Blogger embed URLs.
-  var cssVersion = 'ec964028';
+  var cssVersion = 'cf0db7bc';
   document.querySelectorAll('link[rel="stylesheet"]').forEach(function (link) {
     var href = link.getAttribute('href') || '';
     if (!/\/huyencocac\/xinxam\/xinxam\.css(?:\?|$)/.test(href)) return;
