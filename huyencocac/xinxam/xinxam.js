@@ -324,7 +324,7 @@
       els.stickImg.style.display = 'none';
       els.stickLayer.querySelector('.hcc-xx-stick-card').insertAdjacentHTML('afterbegin', SVG_STICK_FALLBACK);
     };
-    [els.keoLeft.querySelector('img'), els.keoRight.querySelector('img')].forEach(function (img) {
+    Array.prototype.slice.call(els.keoLeft.querySelectorAll('img')).concat(Array.prototype.slice.call(els.keoRight.querySelectorAll('img'))).forEach(function (img) {
       img.onerror = function () {
         img.style.display = 'none';
         img.parentNode.insertAdjacentHTML('afterbegin', SVG_KEO_FALLBACK);
@@ -697,43 +697,15 @@
   }
 
 
-  var KEO_PATH = 'M 257,1 L 175,11 L 139,21 L 115,31 L 96,41 L 82,51 L 69,61 L 58,71 L 49,81 L 41,91 L 33,101 L 27,111 L 22,121 L 17,131 L 13,141 L 10,151 L 7,161 L 5,171 L 2,181 L 2,191 L 1,201 L 1,211 L 1,221 L 2,231 L 3,241 L 4,251 L 6,261 L 8,271 L 11,281 L 15,291 L 19,301 L 25,311 L 31,321 L 40,331 L 49,341 L 60,351 L 73,361 L 87,371 L 106,381 L 130,391 L 159,401 L 200,411 L 213,413 L 218,413 L 222,411 L 226,401 L 226,391 L 226,381 L 226,371 L 226,361 L 226,351 L 226,341 L 226,331 L 222,321 L 217,311 L 213,301 L 209,291 L 205,281 L 201,271 L 199,261 L 196,251 L 194,241 L 193,231 L 192,221 L 193,211 L 197,201 L 201,191 L 204,181 L 209,171 L 215,161 L 221,151 L 227,141 L 236,131 L 245,121 L 256,111 L 268,101 L 275,91 L 276,81 L 276,71 L 276,61 L 276,51 L 276,41 L 276,31 L 277,21 L 277,11 L 273,1 Z';
-  var keoUid = 0;
-  function keoNguaSvg() {
-    keoUid += 1;
-    var id = 'xxngua' + keoUid;
-    return '<svg viewBox="0 0 280 415" aria-hidden="true" focusable="false">' +
-      '<defs>' +
-        '<clipPath id="' + id + 'c"><path d="' + KEO_PATH + '"/></clipPath>' +
-        '<linearGradient id="' + id + 'w" x1="0" y1="0" x2="1" y2="1">' +
-          '<stop offset="0" stop-color="#f3e0b8"/><stop offset="0.45" stop-color="#e7cc96"/><stop offset="1" stop-color="#d7b57a"/>' +
-        '</linearGradient>' +
-        '<linearGradient id="' + id + 'r" x1="0" y1="0" x2="1" y2="0">' +
-          '<stop offset="0" stop-color="#8e1d18"/><stop offset="0.5" stop-color="#c4332b"/><stop offset="1" stop-color="#7a1814"/>' +
-        '</linearGradient>' +
-      '</defs>' +
-      '<path d="' + KEO_PATH + '" fill="url(#' + id + 'r)"/>' +
-      '<g clip-path="url(#' + id + 'c)">' +
-        '<path d="' + KEO_PATH + '" fill="url(#' + id + 'w)" transform="translate(140 207) scale(0.86) translate(-140 -207)"/>' +
-        '<g fill="none" stroke="#c4a06a" stroke-width="2.2" opacity=".55">' +
-          '<path d="M40,70 C90,120 80,210 55,300"/><path d="M70,40 C130,110 120,230 90,340"/>' +
-          '<path d="M120,20 C170,100 165,240 140,380"/><path d="M180,16 C210,90 205,210 190,330"/>' +
-          '<path d="M230,30 C245,110 240,200 228,300"/>' +
-        '</g>' +
-        '<g fill="none" stroke="#f7e7c4" stroke-width="1.4" opacity=".45">' +
-          '<path d="M55,55 C105,115 96,220 70,320"/><path d="M150,18 C190,110 186,250 160,390"/>' +
-        '</g>' +
-      '</g>' +
-      '<path d="' + KEO_PATH + '" fill="none" stroke="#6e1411" stroke-width="3" opacity=".55"/>' +
-    '</svg>';
-  }
   function keoVisual(label) {
     return '<div class="hcc-xx-keo-toss">' +
       '<div class="hcc-xx-keo-flip">' +
         '<div class="hcc-xx-keo-side hcc-xx-keo-convex">' +
-          '<img src="' + ASSET_BASE + 'keo-piece.webp" alt="' + label + ', mặt úp">' +
+          '<img src="' + ASSET_BASE + 'keo-up.webp?v=3c8a3223" alt="' + label + ', mặt úp" width="360" height="169">' +
         '</div>' +
-        '<div class="hcc-xx-keo-side hcc-xx-keo-flat">' + keoNguaSvg() + '</div>' +
+        '<div class="hcc-xx-keo-side hcc-xx-keo-flat">' +
+          '<img src="' + ASSET_BASE + 'keo-ngua.webp?v=b4920404" alt="' + label + ', mặt ngửa" width="360" height="172">' +
+        '</div>' +
       '</div>' +
     '</div>';
   }
@@ -1215,7 +1187,7 @@
   else begin();
 
   // Load the matching stylesheet while preserving the existing Blogger embed URLs.
-  var cssVersion = 'b42shake1';
+  var cssVersion = '9041d53e';
   document.querySelectorAll('link[rel="stylesheet"]').forEach(function (link) {
     var href = link.getAttribute('href') || '';
     if (!/\/huyencocac\/xinxam\/xinxam\.css(?:\?|$)/.test(href)) return;

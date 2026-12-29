@@ -335,10 +335,10 @@
   overflow: visible;
 }
 .hcc-xx-keo-piece {
-  position: relative; width: 88px; display: flex; flex-direction: column; align-items: center; gap: 6px;
+  position: relative; width: 164px; max-width: 45%; display: flex; flex-direction: column; align-items: center; gap: 6px;
 }
 .hcc-xx-keo-toss {
-  position: relative; width: 78px; height: 104px;
+  position: relative; width: 100%; height: 84px;
   transform-style: preserve-3d;
 }
 .hcc-xx-keo-piece.is-right .hcc-xx-keo-toss { transform: scaleX(-1); }
@@ -353,12 +353,17 @@
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
 }
-.hcc-xx-keo-side img,
-.hcc-xx-keo-side svg {
-  width: 74px; height: 98px; object-fit: contain;
-  filter: drop-shadow(0 10px 14px rgba(0, 0, 0, .8));
+.hcc-xx-keo-side img {
+  display: block; width: 100%; height: 100%; object-fit: contain; object-position: center bottom;
+  filter: drop-shadow(0 5px 5px rgba(0, 0, 0, .55)) drop-shadow(0 2px 2px rgba(0, 0, 0, .45));
 }
+.hcc-xx-keo-side svg { max-width: 74px; max-height: 84px; }
 .hcc-xx-keo-flat { transform: rotateY(180deg); }
+
+/* Show exactly one face in each static state; 3D flipping reveals each face separately. */
+.hcc-xx-keo-piece:not(.is-tossing) .hcc-xx-keo-flip { transition: none; }
+.hcc-xx-keo-piece.is-ngura .hcc-xx-keo-convex,
+.hcc-xx-keo-piece.is-up .hcc-xx-keo-flat { visibility: hidden; }
 .hcc-xx-keo-piece.is-ngura .hcc-xx-keo-flip { transform: rotateY(180deg); }
 .hcc-xx-keo-piece.is-up .hcc-xx-keo-flip { transform: rotateY(0deg); }
 .hcc-xx-keo-piece.is-tossing .hcc-xx-keo-toss {
@@ -375,15 +380,15 @@
 }
 @keyframes xxKeoToss {
   0%   { transform: translateY(0) rotate(0deg) scale(1); }
-  28%  { transform: translate(-10px, -78px) rotate(-28deg) scale(1.12); }
-  55%  { transform: translate(8px, -42px) rotate(22deg) scale(1.06); }
+  28%  { transform: translate(-10px, -48px) rotate(-16deg) scale(1.12); }
+  55%  { transform: translate(8px, -28px) rotate(13deg) scale(1.06); }
   78%  { transform: translate(-3px, 8px) rotate(-8deg) scale(.96); }
   100% { transform: translateY(0) rotate(0deg) scale(1); }
 }
 @keyframes xxKeoTossR {
   0%   { transform: scaleX(-1) translateY(0) rotate(0deg) scale(1); }
-  30%  { transform: scaleX(-1) translate(12px, -86px) rotate(30deg) scale(1.12); }
-  56%  { transform: scaleX(-1) translate(-8px, -40px) rotate(-20deg) scale(1.05); }
+  30%  { transform: scaleX(-1) translate(0px, -50px) rotate(16deg) scale(1.12); }
+  56%  { transform: scaleX(-1) translate(-8px, -28px) rotate(-12deg) scale(1.05); }
   80%  { transform: scaleX(-1) translate(3px, 8px) rotate(7deg) scale(.96); }
   100% { transform: scaleX(-1) translateY(0) rotate(0deg) scale(1); }
 }
@@ -872,4 +877,57 @@
   #hcc-root .hcc-xx .hcc-xx-slip h3.hcc-xx-sec-h {
     font-size: 17px;
   }
+}
+
+/* Centered keo descriptions and results, overriding host blog typography. */
+#hcc-root .hcc-xx .hcc-xx-keo-panel { text-align: center !important; }
+#hcc-root .hcc-xx .hcc-xx-keo-panel .hcc-xx-keo-desc {
+  display: block !important;
+  box-sizing: border-box !important;
+  width: 100% !important;
+  max-width: 520px !important;
+  margin: 0 auto 14px !important;
+  padding: 0 !important;
+  float: none !important;
+  text-align: center !important;
+  text-indent: 0 !important;
+  line-height: 1.65 !important;
+  overflow-wrap: break-word;
+}
+#hcc-root .hcc-xx .hcc-xx-keo-panel .hcc-xx-keo-result {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  max-width: 520px !important;
+  margin: 0 auto 14px !important;
+  padding: 10px 14px !important;
+  float: none !important;
+  text-align: center !important;
+  text-indent: 0 !important;
+  line-height: 1.6;
+  overflow-wrap: break-word;
+}
+#hcc-root .hcc-xx .hcc-xx-keo-panel .hcc-xx-keo-arena {
+  margin-left: auto !important;
+  margin-right: auto !important;
+  padding-top: 88px;
+  min-height: 0;
+  padding-bottom: 10px;
+}
+#hcc-root .hcc-xx .hcc-xx-keo-side img {
+  margin: 0 auto !important;
+  padding: 0 !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  background: transparent !important;
+}
+@media (max-width: 619px) {
+  #hcc-root .hcc-xx .hcc-xx-keo-piece { width: 120px; }
+  #hcc-root .hcc-xx .hcc-xx-keo-toss { height: 64px; }
+  #hcc-root .hcc-xx .hcc-xx-keo-panel .hcc-xx-keo-arena { gap: 18px; }
+}
+@media (max-width: 359px) {
+  #hcc-root .hcc-xx .hcc-xx-keo-piece { width: 100px; }
+  #hcc-root .hcc-xx .hcc-xx-keo-toss { height: 54px; }
+  #hcc-root .hcc-xx .hcc-xx-keo-panel .hcc-xx-keo-arena { gap: 14px; }
+  #hcc-root .hcc-xx .hcc-xx-keo-panel { padding-left: 10px; padding-right: 10px; }
 }
