@@ -1328,6 +1328,16 @@
             rule.cssText.indexOf('--xx-screen-inset') !== -1) {
           savedMedia.push({ rule: rule, media: rule.media.mediaText });
           rule.media.mediaText = 'not all';
+        } else if (rule.type === CSSRule.MEDIA_RULE && sheet.ownerNode &&
+            sheet.ownerNode.id === 'xx-current-styles') {
+          // Evaluate responsive rules at the printable A4 width (about 703px).
+          var mt = rule.media.mediaText;
+          var match = /^\((min|max)-width:\s*(\d+)px\)$/.exec(mt);
+          if (match) {
+            var applies = match[1] === 'min' ? 703 >= Number(match[2]) : 703 <= Number(match[2]);
+            savedMedia.push({ rule: rule, media: mt });
+            rule.media.mediaText = applies ? 'all' : 'not all';
+          }
         }
       });
     });
@@ -1422,21 +1432,39 @@
   else begin();
 
   // Load the matching stylesheet while preserving the existing Blogger embed URLs.
+  // An inline copy remains readable, so printing can measure the actual print layout.
   var cssVersion = '19dd28ed';
   document.querySelectorAll('link[rel="stylesheet"]').forEach(function (link) {
     var href = link.getAttribute('href') || '';
     if (!/\/huyencocac\/xinxam\/xinxam\.css(?:\?|$)/.test(href)) return;
     var fresh = BASE + 'xinxam.css?v=' + cssVersion;
-    if (link.href === new URL(fresh, document.baseURI).href) return;
-    var next = link.cloneNode(false);
-    next.href = fresh;
-    next.onload = function () {
-      if (link.parentNode) link.parentNode.removeChild(link);
-    };
-    next.onerror = function () {
-      if (next.parentNode) next.parentNode.removeChild(next);
-    };
-    link.parentNode.insertBefore(next, link.nextSibling);
+
+    function fallback() {
+      var next = link.cloneNode(false);
+      next.href = fresh;
+      next.crossOrigin = 'anonymous';
+      next.id = 'xx-current-styles';
+      next.onload = function () {
+        if (link.parentNode) link.parentNode.removeChild(link);
+      };
+      next.onerror = function () {
+        if (next.parentNode) next.parentNode.removeChild(next);
+      };
+      if (link.parentNode) link.parentNode.insertBefore(next, link.nextSibling);
+    }
+    if (!window.fetch) { fallback(); return; }
+    fetch(fresh, { mode: 'cors' }).then(function (res) {
+      if (!res.ok) throw new Error('CSS ' + res.status);
+      return res.text();
+    }).then(function (text) {
+      if (!link.parentNode) return;
+      var style = document.createElement('style');
+      style.id = 'xx-current-styles';
+      style.setAttribute('data-version', cssVersion);
+      style.textContent = text;
+      link.parentNode.insertBefore(style, link.nextSibling);
+      link.parentNode.removeChild(link);
+    }).catch(fallback);
   });
 })();
 
