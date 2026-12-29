@@ -1156,3 +1156,105 @@
     display: none !important;
   }
 }
+
+/* ---------- Luận giải + Đối chiếu ---------- */
+.hcc-xx-luan-text {
+  margin: 0; font-family: "Lora", "Noto Serif", Georgia, serif;
+  font-size: 18px; line-height: 1.75; color: #2a1a10; font-weight: 500; text-align: left;
+}
+.hcc-xx-luan-lv {
+  margin-top: 14px; padding: 12px 14px 13px;
+  border: 1.5px solid #a8322b; border-left-width: 4px;
+  background: rgba(168, 50, 43, .07); border-radius: 4px; text-align: left;
+}
+.hcc-xx-luan-lv-tag {
+  display: block; margin-bottom: 6px;
+  font-family: "Cormorant Garamond", "Lora", serif; font-weight: 700; font-size: 18px;
+  line-height: 1.35; color: #8f221b; letter-spacing: normal; text-transform: none;
+}
+.hcc-xx-luan-q {
+  margin: 0 0 6px; font-size: 16.5px; line-height: 1.6; color: #5b3e1b; font-style: italic;
+}
+.hcc-xx-luan-q strong { font-style: normal; color: #7a261e; }
+.hcc-xx-luan-lv-text {
+  margin: 0; font-family: "Lora", "Noto Serif", Georgia, serif;
+  font-size: 17.5px; line-height: 1.72; color: #2a1a10; font-weight: 500;
+}
+.hcc-xx-doichieu {
+  margin-top: 12px; padding: 10px 14px 11px;
+  border: 1px solid rgba(159, 117, 57, .5); background: rgba(201, 164, 92, .12);
+  border-radius: 4px; text-align: left;
+}
+.hcc-xx-doichieu-tag {
+  display: block; margin-bottom: 4px;
+  font-family: "Cormorant Garamond", "Lora", serif; font-weight: 700; font-size: 17px;
+  line-height: 1.35; color: #6c4b1e;
+}
+.hcc-xx-doichieu p {
+  margin: 0; font-family: "Lora", "Noto Serif", Georgia, serif;
+  font-size: 16.5px; line-height: 1.68; color: #2a1a10; font-weight: 500;
+}
+.hcc-xx-doichieu-links {
+  margin: 10px 0 0; font-size: 15px; line-height: 1.6; color: #5d4735; text-align: left;
+}
+.hcc-xx-doichieu-links a { color: #8c271f; text-decoration: underline; text-underline-offset: 2px; }
+#hcc-root .hcc-xx .hcc-xx-slip .hcc-xx-luan-text,
+#hcc-root .hcc-xx .hcc-xx-slip .hcc-xx-luan-lv-text { color: #2a1a10 !important; }
+
+/* Mobile: poem lines stay on one line where possible; wrapped lines get a hanging indent.
+   Lời bàn / Điềm quẻ ứng stack full width. */
+@media (max-width: 619px) {
+  #hcc-root .hcc-xx .hcc-xx-slip .hcc-xx-box-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+    width: 100%;
+  }
+  #hcc-root .hcc-xx .hcc-xx-slip .hcc-xx-box-grid .hcc-xx-mini { width: 100%; max-width: none; }
+  #hcc-root .hcc-xx .hcc-xx-slip .hcc-xx-luan-text { font-size: 17px; }
+  #hcc-root .hcc-xx .hcc-xx-slip .hcc-xx-luan-lv-text { font-size: 16.5px; }
+}
+@media (max-width: 480px) {
+  #hcc-root .hcc-xx .hcc-xx-slip { padding-left: 10px !important; padding-right: 10px !important; }
+  #hcc-root .hcc-xx .hcc-xx-slip .hcc-xx-poem-grid { padding: 12px 9px; }
+  #hcc-root .hcc-xx .hcc-xx-slip .hcc-xx-poem-lines,
+  #hcc-root .hcc-xx .hcc-xx-slip .hcc-xx-poem-lines span {
+    font-size: 16.5px !important;
+    line-height: 1.6;
+    letter-spacing: -0.012em;
+  }
+  #hcc-root .hcc-xx .hcc-xx-slip .hcc-xx-poem-lines span {
+    padding-left: 1.1em;
+    text-indent: -1.1em;
+    text-wrap: pretty;
+  }
+}
+@media (max-width: 359px) {
+  #hcc-root .hcc-xx .hcc-xx-slip { padding-left: 8px !important; padding-right: 8px !important; }
+  #hcc-root .hcc-xx .hcc-xx-slip .hcc-xx-poem-grid { padding: 10px 7px; }
+  #hcc-root .hcc-xx .hcc-xx-slip .hcc-xx-poem-lines,
+  #hcc-root .hcc-xx .hcc-xx-slip .hcc-xx-poem-lines span {
+    font-size: 15.5px !important;
+    letter-spacing: -0.02em;
+  }
+}
+
+/* Print: keep the new sections compact so the slip stays on one A4 page. */
+@media print {
+  html.xx-print-active #hcc-root .hcc-xx .hcc-xx-slip .hcc-xx-luan { margin-top: 8px !important; }
+  html.xx-print-active #hcc-root .hcc-xx .hcc-xx-slip .hcc-xx-luan-text {
+    font-size: calc(10.5pt * var(--xx-print-scale)) !important; line-height: 1.45 !important;
+  }
+  html.xx-print-active #hcc-root .hcc-xx .hcc-xx-slip .hcc-xx-luan-lv {
+    margin-top: 6px !important; padding: 5px 9px 6px !important;
+  }
+  html.xx-print-active #hcc-root .hcc-xx .hcc-xx-slip .hcc-xx-luan-lv-tag {
+    font-size: calc(11pt * var(--xx-print-scale)) !important; margin-bottom: 2px !important;
+  }
+  html.xx-print-active #hcc-root .hcc-xx .hcc-xx-slip .hcc-xx-luan-q {
+    font-size: calc(10pt * var(--xx-print-scale)) !important; margin-bottom: 2px !important;
+  }
+  html.xx-print-active #hcc-root .hcc-xx .hcc-xx-slip .hcc-xx-luan-lv-text {
+    font-size: calc(10.5pt * var(--xx-print-scale)) !important; line-height: 1.45 !important;
+  }
+  html.xx-print-active #hcc-root .hcc-xx .hcc-xx-slip .hcc-xx-doichieu,
+  html.xx-print-active #hcc-root .hcc-xx .hcc-xx-slip .hcc-xx-doichieu-links { display: none !important; }
+}
